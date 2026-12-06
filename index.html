@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the Hale?</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <h1 class="logo">What the Hale?</h1>
+    <!--
+    <p class="tagline">it's hannah's super epic website!!</p>
+     -->
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Site sections">
+    <button class="tab" data-tab="home">home</button>
+    <button class="tab" data-tab="games">games</button>
+    <button class="tab" data-tab="stats">game stats</button>
+    <button class="tab" data-tab="videos">videos</button>
+    <button class="tab" data-tab="pictures">pictures</button>
+    <button class="tab" data-tab="blog">blog</button>
+    <button class="tab" data-tab="suggestions">suggestions</button>
+    <button class="tab" data-tab="about">about me</button>
+    <button class="tab" data-tab="pay">pay me</button>
+  </nav>
+
+  <main class="panel" id="content" aria-live="polite">
+    <!-- tab content is rendered here by main.js -->
+  </main>
+
+  <footer class="site-footer">&copy; <span id="year"></span> What the Hale?</footer>
+
+  <script src="javascript/config.js"></script>
+  <script src="javascript/tabs.js"></script>
+  <script src="javascript/fish.js"></script>
+  <script src="javascript/stats.js"></script>
+  <script src="javascript/main.js"></script>
+</body>
+</html>
