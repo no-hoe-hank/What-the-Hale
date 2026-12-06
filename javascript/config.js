@@ -7,7 +7,16 @@ const SITE_CONFIG = {
   PICTURES_URL: "https://drive.google.com/drive/folders/1XS8tkUNZwayAvgnSYQZqInGR9Vt_6DR7?usp=drive_link",
   SUGGESTIONS_FORM_URL: null,
   YOUTUBE_EMBED_IDS: ["2-F2f5bQi70", "8ivM8oDKkCs"],
-  PAYERS: ["hannah"]
+
+  PAYERS: ["hannah"],
+
+  // Leaderboard: field names in /games/maddy_blast_classic/scores/<player> (n = name, b = balls, h = high score)
+  RANK_FIELD: "rank",
+  RANK_CHANGE_FIELD: "rankChange",
+  // Rank number went up (e.g. 3rd -> 5th) shows down.png, rank number went down shows up.png.
+  // If the arrows come out backwards, switch this to true.
+  RANK_CHANGE_FLIP: true,
+  RANK_ICONS: { up: "images/up.png", same: "images/same.png", down: "images/down.png" }
 };
 
 const C = SITE_CONFIG;
