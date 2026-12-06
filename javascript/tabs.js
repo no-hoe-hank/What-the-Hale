@@ -2,8 +2,8 @@
 const TABS = {
   home: () => `
     <h2 style="margin-bottom: 0.6rem;">Welcome!</h2>
-    <p style="margin: 0.4rem 0 0.4rem;"> Before you is the sum of my life's work. My magnum opus. </p>
-    <p style="margin: 0.4rem 0 0.4rem;"> Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)</p>
+    <p class="humanist" style="margin: 0.4rem 0 0.4rem;"> Before you is the sum of my life's work. My magnum opus. </p>
+    <p class="humanist" style="margin: 0.4rem 0 0.4rem;"> Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)</p>
     <section class="news" aria-labelledby="news-heading">
       <h2 id="news-heading">Recent Stuff</h2>
       <div class="news-window">
@@ -18,20 +18,23 @@ const TABS = {
                 { title: "Venmo", image: DONATE_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Venmo" },
                 { title: "The Nibbler", image: MERMAID_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for The Nibbler video" }
               ];
+              // Builds the HTML string for one group of articles
               const groupHTML = newsItems.map(item => `
                 <a class="news-item" href="${item.url}" target="_blank" rel="noopener" aria-label="${item.title}">
                   <img src="${item.image}" alt="${item.alt}">
                   <h3>${item.title}</h3>
                 </a>
               `).join("");
+              // Outputs two identical groups inside .news-track
+              //style=font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0 1.2rem; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;
               return `
                 <div class="news-group">${groupHTML}</div>
                 <div class="news-group">${groupHTML}</div>
               `;
             })()}
-          </div>
-        </div>
-      </div>
+          </div> <!-- news track -->
+        </div> <!-- news viewport -->
+      </div> <!-- news window -->
     </section>
     <section class="fun-things" aria-labelledby="fun-things-heading">
       <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Fun Things to Do</h2>
@@ -39,7 +42,7 @@ const TABS = {
         <span aria-hidden="true">🐟</span> Release the Fish
       </button>
     </section>
-    <p><i>they're calling it the greatest website ever...</i></p>`,
+    <p class="humanist"><i>they're calling it the greatest website ever...</i></p>`,
 
   games: () => `
     <h2 style="text-align: center; font-size: 2rem;">Games</h2>
@@ -58,13 +61,14 @@ const TABS = {
   stats: () => `
     <h2 style="text-align: center; font-size: 2rem;">Game Stats</h2>
     <div class="grid-2">
-      <div class="card stat-card">
-        <h3>Maddy Blast</h3>
-        <ol id="lb" class="lb-list"><li class="none">Loading…</li></ol>
-        <button id="lb-expand" class="btn" type="button">Expand ⤢</button>
+      <div class="card stat-card lb-card">
+        <h3 class="lb-title">Maddy Blast</h3>
+        <div id="lb" class="lb-grid"><div class="lb-empty">Loading…</div></div>
+        <button id="lb-expand" class="btn btn-orange" type="button">Expand ⤢</button>
       </div>
-      <div class="card stat-card">
-        <h3>Maddy Clicker</h3>
+      <div class="card stat-card chart-card">
+        <h3 class="lb-title">Top 10 This Week</h3>
+        <div class="chart-wrap"><canvas id="score-chart" role="img" aria-label="Line chart of the top 10 high scores over the past week"></canvas></div>
       </div>
     </div>`,
 
@@ -95,22 +99,29 @@ const TABS = {
 
   about: () => `
     <div class="about">
-      <h2>About Me</h2>
-      <img class="about-img left md" src="${FISH_IMG}" alt="Fish">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-      <img class="about-img right sm" src="${FISH_IMG}" alt="Small fish">
-      <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida.</p>
+      <h2 style="text-align: center;">About Me</h2>
       <img class="about-img lg" src="${FISH_IMG}" alt="Big fish">
-      <p>Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan porttitor, facilisis luctus, metus.</p>
+      <p class="humanist">Many of those who know me are, by extension, familiar with my record of philanthropy, animal philanthropy, catching bullets with my bare hands, and rescuing babies from very tall burning buildings. Oddly enough, those things have a near-limitless supply of babies, and stranger still, I'm always standing right there to catch them.</p>
+      <p class="humanist">Anyway.</p>
+      <img class="about-img right sm" src="${FISH_IMG}" alt="Small fish">
+      <p class="humanist">I'll start with my birth, because I don't remember anything before that. </p>
+      <p class="humanist">In the winter of 2005, in a remote corner of Buncombe County, North Carolina, I was to be born in a one-room cabin that my parents hewed by hand. As my mother went into labor, a brutal blizzard descended on our modest hand-hewn homestead. The snow piled up quickly, ferociously. By Noon, all of the short folk amongst us were lost.</p> 
+      <p class="humanist">But that didn't stop me.</p> 
+      <p class="humanist">When the moment was right, I took a deep breath, brushed myself off, and leapt from the womb.</p> 
+      <img class="about-img left md" src="${FISH_IMG}" alt="Fish">
+      <p class="humanist">Unfortunately, at that very moment, my father was testing whether our door still worked, which, of course means opening it, leaving it open, and then walking away. He couldn't have known that I'd arrive into this world with such a powerful velocity that I would shoot across the room, out the door, and into several feet of snow.</p>
+      <p class="humanist">Naturally, as I slid, I frantically scanned my surroundings for something that might get me out of this mess. Success! Deftly, I nabbed two small, flat sticks, climbed aboard and rode them all the way down the mountain.</p> 
+      <p class="humanist">And that is the story of how I learned to ski.</p> 
       <img class="about-img left sm" src="${FISH_IMG}" alt="Small fish">
-      <p>Phasellus ultrices nulla quis nibh. Quisque a lectus. Donec consectetuer ligula vulputate sem tristique cursus. Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi.</p>
+      <p class="humanist">Curiously, when I reached the bottom, naked, gooped up, riding hand-hewn skis, I ran into three very wise-looking men. They informed me they were searching for a newborn. They showed me the gifts intended for said newborn, but I reminded them that babies are probably not very interested in perfumes and precious metals. They had not anticipated this.</p>
+      <p class="humanist">Then we bid our farewells. They told me I was a very smart dog, and I wished them the best of luck finding their Mariah. And then I flew all the way back to my house.</p>
+      <p class="humanist">I'm kidding, that was a lie. I walked. I would never lie to you!</p>
       <img class="about-img right md" src="${FISH_IMG}" alt="Fish">
-      <p>Pellentesque fermentum dolor. Aliquam quam lectus, facilisis auctor, ultrices ut, elementum vulputate, nunc. Sed adipiscing ornare risus. Morbi est est, blandit sit amet, sagittis vel, euismod vel, velit.</p>
-    </div>`,
+
+      </div>`,
 
   pay: () => `
     <h2>Pay Me</h2>
     <p>If you like what I make, you can send a little something my way.</p>
-    <a class="btn" href="${C.VENMO_URL}" target="_blank" rel="noopener">pay me money</a>`
+    <a class="btn" id="pay-btn" href="${C.VENMO_URL}" target="_blank" rel="noopener">pay me money</a>`
 };
