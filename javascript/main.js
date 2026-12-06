@@ -2,7 +2,9 @@
 const content = document.getElementById("content");
 const tabButtons = document.querySelectorAll(".tab");
 document.getElementById("year").textContent = new Date().getFullYear();
-const statsController = createStatsController();
+
+//const statsController = createStatsController();
+//const moneyButtons = createMoneyButtons({ url: C.VENMO_URL, label: "pay me money" });
 
 function showTab(name) {
   if (!TABS[name]) name = "home";
@@ -13,15 +15,31 @@ function showTab(name) {
     button.setAttribute("aria-current", isActive ? "page" : "false");
   });
 
+  // Only poll the leaderboard while the stats tab is open
+
   if (name === "stats") statsController.mount();
   else statsController.unmount();
 
   if (name === "home") {
     document.getElementById("release-fish")?.addEventListener("click", releaseFish);
   }
+  //moneyButtons.stopPayChaser();
+  moneyButtons.setRoamerActive(name !== "pay");
+  if (name === "pay") {
+    moneyButtons.startPayChaser(document.getElementById("pay-btn"));
+  }
+
 
   if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
+
+
+
+
+
+
 }
+const statsController = createStatsController();
+const moneyButtons = createMoneyButtons({ url: C.VENMO_URL, label: "pay me money" });
 
 tabButtons.forEach((button) => {
   button.addEventListener("click", () => showTab(button.dataset.tab));
