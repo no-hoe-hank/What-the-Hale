@@ -1,41 +1,81 @@
 // Tab HTML templates. Depends on config.js being loaded first.
+  //    <img src="https://lh3.googleusercontent.com/d/1OjSo648NO4baqRYprM6qWNJNslB9N1Cs">
+
+
 const TABS = {
   home: () => `
-    <h2 style="margin-bottom: 0.6rem;">Welcome!</h2>
-    <p class="humanist" style="margin: 0.4rem 0 0.4rem;"> Before you is the sum of my life's work. My magnum opus. </p>
+    <h2 style="margin-bottom: 0.6rem; text-align: center;">Welcome!</h2>
+    <p class="humanist" style="margin: 0.4rem 0 0.4rem; "> Before you is the sum of my life's work. My magnum opus. </p>
     <p class="humanist" style="margin: 0.4rem 0 0.4rem;"> Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)</p>
-    <section class="news" aria-labelledby="news-heading">
-      <h2 id="news-heading">Recent Stuff</h2>
-      <div class="news-window">
-        <div class="news-viewport">
-          <div class="news-track">
-            ${(() => {
-              const newsItems = [
-                { title: "Maddy Blast", image: MBLAST_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Maddy Blast" },
-                { title: "Digi Cam Pics", image: FISH_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Group Pics" },
-                { title: "Venmo", image: DONATE_IMG, url: C.MADDY_BLAST_URL, alt: "image for Venmo" },
-                { title: "Maddy Clicker", image: FISH_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Maddy Clicker" },
-                { title: "Venmo", image: DONATE_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Venmo" },
-                { title: "The Nibbler", image: MERMAID_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for The Nibbler video" }
-              ];
-              // Builds the HTML string for one group of articles
-              const groupHTML = newsItems.map(item => `
-                <a class="news-item" href="${item.url}" target="_blank" rel="noopener" aria-label="${item.title}">
-                  <img src="${item.image}" alt="${item.alt}">
-                  <h3>${item.title}</h3>
-                </a>
-              `).join("");
-              // Outputs two identical groups inside .news-track
-              //style=font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0 1.2rem; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;
-              return `
-                <div class="news-group">${groupHTML}</div>
-                <div class="news-group">${groupHTML}</div>
-              `;
-            })()}
+  <section class="news" aria-labelledby="news-heading">
+  <h2 id="news-heading">Recent Stuff</h2>
+  <div class="news-window">
+    <div class="news-viewport">
+      <div class="news-track">
+        ${(() => {
+          const newsItems = [
+            { title: "Maddy Blast", image: MBLAST_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Maddy Blast" },
+            { title: "Digi Cam Pics", image: GRAY_WAVE_IMG, url: C.PICTURES_URL, alt: "Fish for Group Pics" },
+            { title: "Venmo", image: DONATE_IMG, url: C.VENMO_URL, alt: "image for Venmo" },
+            { title: "Maddy Clicker", image: FISH_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for Maddy Clicker" },
+            { title: "Venmo", image: DONATE_IMG, url: C.VENMO_URL, alt: "Fish for Venmo" },
+            { title: "The Nibbler", image: MERMAID_IMG, url: C.MADDY_BLAST_URL, alt: "Fish for The Nibbler video" }
+          ];
+
+          const groupHTML = newsItems.map((item, idx) => `
+            <a class="news-item news-glossy-3d" href="${item.url}" target="_blank" rel="noopener" aria-label="${item.title}">
+              <!-- Top 7/4 Glossy Image Frame -->
+              <div class="news-thumb">
+                <img src="${item.image}" alt="${item.alt}">
+              </div>
+
+              <!-- Frutiger Aero Media Player Section -->
+              <div class="aero-player" aria-hidden="true">
+                <!-- Blue LCD Screen -->
+                <div class="aero-lcd">
+                  <div class="aero-lcd-top">
+                    <span class="aero-time">▶ 0${idx + 1}:24</span>
+                    <div class="aero-eq">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                  </div>
+                  <div class="aero-lcd-meta">MP3 320KBP 44KHZ STEREO</div>
+                  <div class="aero-lcd-title">
+                    <span>${item.title.toUpperCase()}</span>
+                  </div>
+                </div>
+
+                <!-- Chrome & Aqua Transport Bar -->
+                <div class="aero-controls">
+                  <div class="aero-btns">
+                    <span class="aero-btn aero-btn-main">❚❚</span>
+                    <span class="aero-btn">■</span>
+                    <span class="aero-btn">⏮</span>
+                    <span class="aero-btn">⏭</span>
+                  </div>
+                  <div class="aero-seek">
+                    <div class="aero-seek-fill"></div>
+                    <span class="aero-thumb"></span>
+                  </div>
+                  <div class="aero-vol">
+                    <span class="aero-speaker">🔊</span>
+                    <div class="aero-vol-wedge"></div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          `).join("");
+
+          return `
+            <div class="news-group">${groupHTML}</div>
+            <div class="news-group">${groupHTML}</div>
+          `;
+        })()}
           </div> <!-- news track -->
         </div> <!-- news viewport -->
       </div> <!-- news window -->
     </section>
+
     <section class="fun-things" aria-labelledby="fun-things-heading">
       <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Fun Things to Do</h2>
       <button class="release-fish-btn" id="release-fish" type="button">
@@ -80,15 +120,25 @@ const TABS = {
     </div>`,
 
   pictures: () => `
-    <h2>Pictures</h2>
+    <h2 style="text-align: center;">Pictures</h2>
     <div class="grid-2">
-      <a class="card" href="${C.PICTURES_URL}" target="_blank" rel="noopener">
-        <img src="${FISH_IMG}" alt="Open the picture folder on Google Drive">
-        <p>Open the full album on Google Drive</p>
+    <p class="humanist" style="text-align: center;">Open the full album on Google Drive</p>
+      <a class="glossy-3d-box" href="${C.PICTURES_URL}" target="_blank" rel="noopener">
+        <img src="${GRAY_WAVE_IMG}" alt="Open the picture folder on Google Drive">
       </a>
+    </div>
+    <div class="bubble-bar">
+      <button class="btn btn-orange" id="bubble-release" type="button">Bubble me!</button>
+      <p>Double-click (or double-tap) a bubble to pop it.</p>
     </div>`,
 
-  blog: () => `<h2>Blog</h2>`,
+  blog: () => `<h2>Blog</h2>
+    <div class="glossy-3d-box">
+    <img src="${MBLAST_IMG}" alt="Maddy Blast logo">
+    </div>
+  
+  
+  `,
 
   suggestions: () => `
     <h2>Suggestions</h2>
@@ -97,6 +147,7 @@ const TABS = {
       ? `<a class="card" href="${C.SUGGESTIONS_FORM_URL}" target="_blank" rel="noopener"><img src="${FISH_IMG}" alt="Send a suggestion"></a>`
       : `<div class="card" style="max-width:420px"><img src="${FISH_IMG}" alt="A fish"></div>`}`,
 
+      //class="humanist";style="text-align: center;"
   about: () => `
     <div class="about">
       <h2 style="text-align: center;">About Me</h2>
