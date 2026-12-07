@@ -1,0 +1,5 @@
+@media (prefers-reduced-motion: reduce) {
+  .bubbles { display: none; }
+  .news-track { animation: none; }
+  html { scroll-behavior: auto; }
+}

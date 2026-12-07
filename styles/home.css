@@ -1,0 +1,435 @@
+/* ----------TAB SPECIFIC THINGS-----------s */
+
+/* ----------HOME TAB-----------s */
+
+/* news carousel */
+.news {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.1rem;
+  border: 3px solid rgba(255,255,255,.9);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,.9), transparent 18%),
+    linear-gradient(145deg, rgba(201,240,255,.88), rgba(94,200,255,.62));
+  box-shadow:
+    0 0 0 3px var(--sky-deep),
+    6px 6px 0 var(--ink),
+    inset 0 2px 8px rgba(255,255,255,.95),
+    0 10px 24px rgba(10,127,214,.28);
+}
+.news-window {
+  overflow: hidden;
+  width: 100%;
+  border: 3px none var(--light-ink);
+  border-radius: 6px;
+  /*background: rgba(255,255,255,.55); */
+  background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.9), transparent 18%), linear-gradient(145deg, rgba(201,240,255,.88), rgba(94,200,255,.62));
+  box-shadow: 4px 4px 0 none var(--sky-deep);
+}
+
+/* Stationary container that applies the fade */
+.news-viewport {
+  width: 100%;
+  overflow: hidden;
+
+  mask-image:
+    linear-gradient(to right, 
+    transparent 0%, 
+    black 4%, 
+    black 96%, 
+    transparent 100% 
+    ), 
+    linear-gradient(to bottom, 
+    transparent 0%, 
+    black 11%, 
+    black 89%, 
+    transparent 100% );
+
+  mask-composite: intersect;
+
+  -webkit-mask-image:
+    linear-gradient(to right, 
+      transparent 0%, 
+      black 4%, 
+      black 96%, 
+      transparent 100% 
+      ), 
+    linear-gradient(to bottom, 
+      transparent 0%, 
+      black 11%, 
+      black 89%, 
+      transparent 100% );
+
+  -webkit-mask-composite: source-in;
+}
+
+/* Moving news content */
+/* Moving news content */
+
+.news-track {
+  display: flex;
+  width: 400%;
+  animation: news-scroll 30s linear infinite;
+}
+
+.news-track:hover {
+  animation-play-state: paused;
+}
+
+.news-group {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  flex: 0 0 50%;
+  width: 50%;
+  max-width: none;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+
+/* News Card */
+.news-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(235, 248, 255, 0.92), rgba(185, 224, 255, 0.88));
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.news-item:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+/* Dedicated news-card 3D gloss.
+   Keeps the Home news cards separate from the Blog image's glossy-3d-box style. */
+.news-item.news-glossy-3d {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 2px solid rgba(224, 250, 255, 0.92);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.96) 0 3%, rgba(255, 255, 255, 0.26) 12%, transparent 22%),
+    linear-gradient(145deg, rgba(219, 246, 255, 0.96), rgba(129, 203, 247, 0.9) 48%, rgba(82, 139, 209, 0.92));
+  box-shadow:
+    inset 0 3px 7px rgba(255, 255, 255, 0.92),
+    inset 0 -9px 14px rgba(20, 72, 139, 0.38),
+    inset 7px 0 12px rgba(255, 255, 255, 0.32),
+    0 0 0 2px rgba(45, 130, 190, 0.48),
+    0 7px 14px rgba(13, 74, 126, 0.32),
+    0 12px 24px rgba(0, 54, 112, 0.18);
+}
+
+.news-item.news-glossy-3d::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 8%;
+  top: 3%;
+  width: 84%;
+  height: 42%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08) 68%, transparent);
+  transform: rotate(-2deg);
+}
+
+.news-item.news-glossy-3d::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.9),
+    inset -3px -5px 8px rgba(15, 70, 145, 0.28);
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 69, 150, 0.08) 100%);
+}
+
+.news-item.news-glossy-3d:hover {
+  transform: translateY(-5px) scale(1.015);
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow:
+    inset 0 3px 7px rgba(255, 255, 255, 0.96),
+    inset 0 -9px 14px rgba(20, 72, 139, 0.38),
+    0 0 0 2px rgba(90, 184, 239, 0.75),
+    0 10px 18px rgba(13, 74, 126, 0.38),
+    0 14px 28px rgba(0, 54, 112, 0.24);
+}
+
+/* Top Image: slightly narrower than the card, 7/4 ratio, glossy */
+.news-thumb {
+  width: 92%;
+  margin: 0 auto;
+  aspect-ratio: 7 / 4;
+  border-radius: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 5px 10px rgba(0, 25, 70, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.news-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* --- Frutiger Aero Media Player Footer --- */
+.aero-player {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+}
+
+/* Blue LCD Screen */
+.aero-lcd {
+  position: relative;
+  padding: 6px 8px 5px;
+  border-radius: 7px;
+  border: 1.5px solid #1c65b8;
+  color: #e9f8ff;
+  font-family: var(--px, monospace);
+  overflow: hidden;
+  /* Subtle LCD pixel-grid + rich cyan/cobalt gradient */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #1ea7ff 0%, #0d74e0 52%, #0657b8 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 25, 75, 0.55),
+    inset 0 -1px 2px rgba(170, 235, 255, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Curved diagonal glass reflection across the LCD */
+.aero-lcd::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -10%;
+  width: 120%;
+  height: 85%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.aero-lcd-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(180, 240, 255, 0.85);
+}
+
+/* Mini pixel visualizer bars */
+.aero-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.aero-eq i {
+  display: block;
+  width: 2px;
+  background: rgba(235, 250, 255, 0.9);
+  box-shadow: 0 0 4px rgba(180, 240, 255, 0.8);
+}
+.aero-eq i:nth-child(1) { height: 5px; }
+.aero-eq i:nth-child(2) { height: 9px; }
+.aero-eq i:nth-child(3) { height: 4px; }
+.aero-eq i:nth-child(4) { height: 11px; }
+.aero-eq i:nth-child(5) { height: 12px; }
+.aero-eq i:nth-child(6) { height: 7px; }
+.aero-eq i:nth-child(7) { height: 3px; }
+.aero-eq i:nth-child(8) { height: 8px; }
+
+/* Dark blue stamped bitrate line */
+.aero-lcd-meta {
+  margin-top: 3px;
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  color: rgba(4, 38, 96, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* News Title ("Song Title" row) */
+.aero-lcd-title {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(195, 245, 255, 0.95);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chrome & Aqua Bottom Transport Bar */
+.aero-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid #6b9ed8;
+  background: linear-gradient(
+    180deg,
+    #f6fbff 0%,
+    #cce2fb 48%,
+    #9ec4f0 52%,
+    #d8ecff 100%
+  );
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 2px rgba(35, 85, 155, 0.35),
+    0 2px 4px rgba(0, 20, 60, 0.2);
+}
+
+.aero-btns {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+/* Glossy circular metallic/aqua buttons */
+.aero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 0.45rem;
+  color: #16498a;
+  border: 1px solid #5989c7;
+  background: radial-gradient(circle at 35% 25%, #ffffff 0%, #cde3fc 55%, #8fb8ea 100%);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 1px 2px rgba(15, 50, 105, 0.35);
+}
+
+.aero-btn-main {
+  width: 21px;
+  height: 21px;
+  font-size: 0.55rem;
+}
+
+/* Lime-green Frutiger Aero progress bar */
+.aero-seek {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8aa9d1, #bfd7f5);
+  box-shadow: inset 0 1px 2px rgba(15, 45, 95, 0.45);
+}
+
+.aero-seek-fill {
+  width: 48%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #a6ff4d 0%, #52c41a 55%, #7ce82a 100%);
+  box-shadow: 0 0 4px rgba(102, 230, 35, 0.75);
+}
+
+.aero-thumb {
+  position: absolute;
+  top: 50%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid #5b89c4;
+  background: linear-gradient(180deg, #ffffff, #bdd8f8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Speaker + green volume ramp */
+.aero-vol {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.aero-speaker {
+  font-size: 0.55rem;
+  line-height: 1;
+  filter: hue-rotate(190deg) saturate(1.4);
+}
+
+.aero-vol-wedge {
+  width: 18px;
+  height: 7px;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  background: linear-gradient(180deg, #98f53b, #47b814);
+}
+
+
+@keyframes news-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* fish */
+.btn, .release-fish-btn {
+  display: inline-block; font-family: var(--px); font-size: .8rem; text-decoration: none; color: var(--ink);
+  padding: 1rem 1.6rem; border-radius: 999px; border: 2px solid #fff;
+  background: var(--gloss), linear-gradient(180deg, #d9ffb8, var(--leaf));
+  box-shadow: 0 0 0 2px var(--leaf-deep), 0 4px 0 2px var(--leaf-deep), 0 8px 14px rgba(0,80,0,.3);
+}
+.btn:hover, .release-fish-btn:hover { filter: brightness(1.08); }
+
+
+/* swimming fish: fixed to the screen, so it never changes the page height */
+.swimming-fish {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
