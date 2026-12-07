@@ -23,6 +23,12 @@ function showTab(name) {
   if (name === "home") {
     document.getElementById("release-fish")?.addEventListener("click", releaseFish);
   }
+  if (name === "pictures") {
+    bubbleField.start();
+    document.getElementById("bubble-release")?.addEventListener("click", () => bubbleField.release(6));
+  } else {
+    bubbleField.stop();
+  }
   //moneyButtons.stopPayChaser();
   moneyButtons.setRoamerActive(name !== "pay");
   if (name === "pay") {
@@ -31,15 +37,13 @@ function showTab(name) {
 
 
   if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
-
-
-
-
-
-
 }
 const statsController = createStatsController();
 const moneyButtons = createMoneyButtons({ url: C.VENMO_URL, label: "pay me money" });
+const bubbleField = createBubbleField({ ids: C.BUBBLE_IMAGE_IDS });
+
+
+
 
 tabButtons.forEach((button) => {
   button.addEventListener("click", () => showTab(button.dataset.tab));
