@@ -28,3 +28,17 @@ const DONATE_IMG = "images/donate.png";
 const MERMAID_IMG = "images/mermaid.png";
 const GRAY_WAVE_IMG = "images/grey.png";
 const DB_URL = "https://maddy-blast-default-rtdb.firebaseio.com";
+
+
+/*
+git status -s images
+git add images\donate.png                         
+git commit -m "added more image"     
+
+PS C:\Users\Dale\Desktop\site> git push  
+
+git rm path/to/your-file.txt
+git commit -m "Remove your-file.txt"
+git push
+
+*/
