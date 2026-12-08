@@ -1,13 +1,25 @@
 // Tab HTML templates. Depends on config.js being loaded first.
   //    <img src="https://lh3.googleusercontent.com/d/1OjSo648NO4baqRYprM6qWNJNslB9N1Cs">
 
+// <p class="humanist" style="margin: 0.4rem 0 0.4rem; ">  </p>
 
 const TABS = {
   home: () => `
-    <h2 style="margin-bottom: 0.6rem; text-align: center;">Welcome!</h2>
-    <p class="humanist" style="margin: 0.4rem 0 0.4rem; "> Before you is the sum of my life's work. My magnum opus. </p>
-    <p class="humanist" style="margin: 0.4rem 0 0.4rem;"> Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)</p>
-  <section class="news" aria-labelledby="news-heading">
+      <div class="teddy-section">
+        <div class="teddy-image">
+            <img src="images/clown.png" alt="Teddy">
+        </div>
+        <div class="teddy-message">
+            <h2>Welcome!</h2>
+            <p class="humanist">
+                Before you is the sum of my life's work. My magnum opus.<br>
+                Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)<br>
+                This site is under construction, so check back often for new stuff! Also, if anything is broken, please let me know
+            </p>
+        </div>
+    </div>
+      
+    <section class="news" aria-labelledby="news-heading">
   <h2 id="news-heading">Recent Stuff</h2>
   <div class="news-window">
     <div class="news-viewport">
@@ -122,15 +134,19 @@ const TABS = {
   pictures: () => `
     <h2 style="text-align: center;">Pictures</h2>
     <div class="grid-2">
-    <p class="humanist" style="text-align: center;">Open the full album on Google Drive</p>
+      <div> 
+        <p class="humanist" style="text-align: center;">Open the full album on Google Drive</p>
+        <div class="bubble-bar">
+          <button class="btn btn-orange" id="bubble-release" type="button">Bubble me!</button>
+          <p>Double-click (or double-tap) a bubble to pop it.</p>
+        </div>
+
+      </div>
       <a class="glossy-3d-box" href="${C.PICTURES_URL}" target="_blank" rel="noopener">
-        <img src="${GRAY_WAVE_IMG}" alt="Open the picture folder on Google Drive">
+          <img src="${GRAY_WAVE_IMG}" alt="Open the picture folder on Google Drive">
       </a>
-    </div>
-    <div class="bubble-bar">
-      <button class="btn btn-orange" id="bubble-release" type="button">Bubble me!</button>
-      <p>Double-click (or double-tap) a bubble to pop it.</p>
-    </div>`,
+      </div>
+    `,
 
   blog: () => `<h2>Blog</h2>
     <div class="glossy-3d-box">
@@ -170,7 +186,7 @@ const TABS = {
       <img class="about-img right md" src="${FISH_IMG}" alt="Fish">
 
       </div>`,
-
+//https://drive.google.com/file/d/1O8jyeywEdYfM6Dba2hFuORIqq5KguhJQ/view?usp=drive_link
   pay: () => `
     <h2>Pay Me</h2>
     <p>If you like what I make, you can send a little something my way.</p>
