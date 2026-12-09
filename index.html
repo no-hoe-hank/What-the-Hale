@@ -10,15 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
    <!--<link rel="stylesheet" href="css/style.css"> -->
 
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/accessibility.css">
+  <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/responsive.css">
-  <link rel="stylesheet" href="styles/game.css">
-  <link rel="stylesheet" href="styles/leaderboard.css">
-  <link rel="stylesheet" href="styles/about.css">
-  <link rel="stylesheet" href="styles/video.css">
-  <link rel="stylesheet" href="styles/pictures.css">
+
+
+  <link rel="stylesheet" href="styles/tab-specific/1-home.css">
+  <link rel="stylesheet" href="styles/tab-specific/3-leaderboard.css">
+  <link rel="stylesheet" href="styles/tab-specific/4-video.css">
+  <link rel="stylesheet" href="styles/tab-specific/5-pic-bubbles.css">
+  <link rel="stylesheet" href="styles/tab-specific/8-about.css">
 
 </head>
 <body>
@@ -27,8 +28,11 @@
   <header class="site-header">
     <h1 class="glossy-3d-box">What the Hale?</h1>
     <!--
-    <p class="tagline">it's hannah's super epic website!!</p>
-     -->
+    <div class="header-decos" aria-hidden="true">
+      <img class="header-deco left" src="images/up.png" alt="">
+      <img class="header-deco right" src="images/down.png" alt="">
+    </div>
+      -->
   </header>
 
   <nav class="tabs" id="tabs" aria-label="Site sections">
@@ -49,13 +53,18 @@
 
   <footer class="site-footer">&copy; <span id="year"></span> What the Hale?</footer>
 
-  <script src="javascript/config.js"></script>
+  <script src="javascript/config.js"></script> //
+
+  <script src="javascript/tab-specific/1-fish.js"></script>
+  <script src="javascript/tab-specific/3-score-chart.js"></script>
+  <script src="javascript/tab-specific/3-stats.js"></script>
+  <script src="javascript/tab-specific/5-pic-bubbles.js"></script>
+
+
   <script src="javascript/tabs.js"></script>
-  <script src="javascript/bubbles.js"></script>
-  <script src="javascript/fish.js"></script>
-  <script src="javascript/stats.js"></script>
-  <script src="javascript/score-chart.js"></script>
   <script src="javascript/money-button.js"></script>
+  <script src="javascript/dome-tabs.js"></script>
+
   <script src="javascript/main.js"></script>
 </body>
 </html>
