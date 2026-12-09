@@ -41,4 +41,9 @@ git rm path/to/your-file.txt
 git commit -m "Remove your-file.txt"
 git push
 
+git rm path/to/file1.txt path/to/file2.txt images/old-photo.png
+git commit -m "Remove multiple unused files"
+git push
+
+
 */
