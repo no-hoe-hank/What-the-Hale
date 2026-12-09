@@ -3,20 +3,83 @@
 
 // <p class="humanist" style="margin: 0.4rem 0 0.4rem; ">  </p>
 
+// Edit each tab's paragraph and bullet text here. The tab keys match data-tab in index.html.
+const TEDDY_COPY = {
+  home: {
+    paragraph: "Before you is the sum of my life's work. My magnum opus.",
+    bullets: [
+      { icon: "up.png", text: "Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)" },
+      { icon: "down.png", text: "This site is under construction, so check back often for new stuff! Also, if anything is broken, please let me know" }
+    ]
+  },
+  games: {
+    paragraph: "Check out the games I've made :)",
+    bullets: [
+      { icon: "star.png", text: "Stick around! Maddy-Clicker releases soon!" }
+    ]
+  },
+  stats: {
+    paragraph: "The Maddyblast scores...new and improved! Now with user histories!",
+    bullets: [
+      { icon: "star.png", text: "Someday MaddyClicker scores will be here too..." }
+    ]
+  },
+  videos: {
+    paragraph: "My Filmography!!",
+    bullets: [
+      { icon: "down.png", text: "I post my super sick video projects here" },
+      { icon: "star.png", text: "If available, please please please read the descriptions of the videos lol" }
+    ]
+  },
+  pictures: {
+    paragraph: "No more asking me for the google drive link! Here it is forever and ever!!!",
+    bullets: [
+      ]
+  },
+  blog: {
+    paragraph: "my blog.",
+    bullets: [
+      { icon: "down.png", text: "bloggy bloggy blog" }
+    ]
+  },
+  suggestions: {
+    paragraph: "suggestions",
+    bullets: [
+    ]
+  },
+  about: {
+    paragraph: "Who am I, really?",
+    bullets: [
+      ]
+  },
+  pay: {
+    paragraph: "",
+    bullets: [
+      { icon: "down.png", text: "you know you want to" }
+    ]
+  }
+};
+
+function renderTeddyMessage(tabName, title) {
+  const copy = TEDDY_COPY[tabName] || TEDDY_COPY.home;
+  return `
+    <div class="teddy-message">
+      <h2>${title}</h2>
+      <p class="humanist">${copy.paragraph}</p>
+      <ul class="teddy-list humanist">
+        ${copy.bullets.map(({ icon, text }) => `
+          <li><img class="bullet-icon" src="images/${icon}" alt=""><span>${text}</span></li>`).join("")}
+      </ul>
+    </div>`;
+}
+
 const TABS = {
   home: () => `
       <div class="teddy-section">
         <div class="teddy-image">
             <img src="images/clown.png" alt="Teddy">
         </div>
-        <div class="teddy-message">
-            <h2>Welcome!</h2>
-            <p class="humanist">
-                Before you is the sum of my life's work. My magnum opus.<br>
-                Check out my games, photos, venmo, and other various creations! Just pick a tab above to start exploring :)<br>
-                This site is under construction, so check back often for new stuff! Also, if anything is broken, please let me know
-            </p>
-        </div>
+        ${renderTeddyMessage("home", "Welcome!")}
     </div>
       
     <section class="news" aria-labelledby="news-heading">
