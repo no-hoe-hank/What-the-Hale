@@ -1,27 +1,45 @@
+/* =========================================
+   BULLETS (all screen sizes)
+   Keep this above the media queries.
+========================================= */
+.teddy-list { list-style: none; margin: 0; padding: 0; }
+.teddy-list li { display: flex; align-items: flex-start; gap: .5rem; }
+.teddy-list li + li { margin-top: .6rem; }
+.bullet-icon { display: block; flex: none; width: 1rem; height: 1rem; margin-top: .1em; }
+
+
+/* =========================================
+   MOBILE (600px and down)
+========================================= */
 @media (max-width: 600px) {
+  .tab-page-title { display: none !important; }
+
+  /* --- general text and spacing --- */
   body { font-size: 1.2rem; line-height: 1.15; }
-  .panel { padding: 1rem; }
+  .panel { padding: 1rem; border-top-left-radius: 24px; border-top-right-radius: 24px; }
   .panel > h2[style] { font-size: 1.5rem !important; margin: 0 0 .6rem; }   /* tab headings that have inline sizes */
   .panel h3 { margin-bottom: .5rem; }
   .panel p { margin-block: .4rem; line-height: 1.15; }
-  .humanist { font-size: .95rem; line-height: 1.3; }       /* the humanist font is 1.5 line-height by default */
+  .humanist { font-size: .95rem; line-height: 1.3; }
   .about { line-height: 1.2; }
+  .about-img.left, .about-img.right { float: none; display: block; margin: 1rem auto; }
+  .about-img.lg { width: 100%; }
 
-  /* Mobile: each card fills the news window, so exactly one card is visible. */
-  .news { padding: 0.75rem; }
+  /* --- news: one card visible at a time --- */
+  .news { padding: .75rem; }
   .news-window { width: 100%; border-width: 2px; }
- .news-track {
+  .news-track {
     width: 1200%;                 /* 2 groups x 6 cards x 100% of the window */
-    animation-duration: 18s;      /* seconds for all 6 cards to pass; desktop is 30s. Lower = faster */
+    animation-duration: 18s;      /* lower = faster */
   }
   .news-group {
     display: grid;
     flex: 0 0 50%;
-    grid-template-columns: repeat(6, minmax(0, 1fr));   /* one card per screen width */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     width: 50%;
     max-width: none;
     gap: 0;
-    padding: 0.55rem 0;
+    padding: .55rem 0;
   }
   .news-item {
     width: calc(100% - 1rem);
@@ -29,57 +47,152 @@
     min-width: 0;
     max-width: none;
     box-sizing: border-box;
-    gap: 0.4rem;
-    padding: 0.45rem;
+    gap: .4rem;
+    padding: .45rem;
   }
-  .news-item.news-glossy-3d:hover {
-    transform: none;
-  }
-  .news-thumb {
-    width: 94%;
-    border-width: 1.5px;
-  }
+  .news-item.news-glossy-3d:hover { transform: none; }
+  .news-thumb { width: 94%; border-width: 1.5px; }
+
+  /* --- mini media player on the news cards --- */
   .aero-player { gap: 3px; }
   .aero-lcd { padding: 4px 5px; }
-  .aero-lcd-meta { display: none; }
-  .aero-lcd-top { font-size: 0.5rem; }
-  .aero-lcd-title { font-size: 0.55rem; }
-  .aero-eq { transform: scale(0.8); transform-origin: right center; }
+  .aero-lcd-meta, .aero-vol { display: none; }
+  .aero-lcd-top { font-size: .5rem; }
+  .aero-lcd-title { font-size: .55rem; }
+  .aero-eq { transform: scale(.8); transform-origin: right center; }
   .aero-controls { padding: 3px 4px; gap: 3px; }
-  .aero-vol { display: none; }
   .aero-btn { width: 13px; height: 13px; }
   .aero-btn-main { width: 17px; height: 17px; }
 
-  .tab { font-size: .6rem; padding: .7rem .8rem; }
-  .about-img.left, .about-img.right { float: none; display: block; margin: 1rem auto; }
-  .about-img.lg { width: 100%; }
+  /* --- header: the two pictures under the logo --- */
+  .site-header { padding-top: .5rem; padding-bottom: .5rem; }
+  .header-decos { position: relative; height: 0; }
+  .header-deco {
+    position: absolute; top: 0;
+    width: 25%;
+    height: calc(var(--logo-h, 100px) * .6);      /* --logo-h is set by dome-tabs.js */
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .header-deco.left  { left: 0; }
+  .header-deco.right { right: 0; }
+
+  /* --- the dome of tabs --- */
+  .tabs.dome-on {
+    position: relative; display: block;
+    margin: 0; padding: 0;
+    clip-path: inset(-60px -20px 0 -20px);        /* hides tabs below the dome */
+    touch-action: pan-y;
+    -webkit-user-select: none; user-select: none;
+    cursor: grab;
+  }
+  .tabs.dome-on .dome-svg {
+    position: absolute; left: 0; top: 0;
+    pointer-events: none; overflow: visible;
+    filter: drop-shadow(0 4px 6px rgba(20, 90, 110, .35));
+  }
+  .tabs.dome-on .dome-shade { position: absolute; left: 0; top: 0; z-index: 2000; pointer-events: none; }
+  .tabs.dome-on .tab {
+    position: absolute; left: 0; top: 0;
+    display: block; margin: 0;
+    min-width: 84px; padding: .3rem .5rem;
+    font-size: .6rem; letter-spacing: 1px;
+    text-align: center; white-space: nowrap;
+    background: var(--gloss), linear-gradient(180deg, #d4fff0, #7fe8c96b);
+    will-change: transform;
+  }
+  .tabs.dome-on .tab.active { background: var(--gloss), linear-gradient(180deg, #d9ffb8, var(--leaf)); }
+  .tabs.dome-on + .panel { margin-top: -15px; z-index: 2; }   /* match OVERLAP in dome-tabs.js */
+
+  /* --- teddy / welcome area --- */
+  .teddy-section {
+    --teddy-d: 120px;                             /* picture height */
+    --teddy-w: calc(var(--teddy-d) * 1.3);        /* picture width (makes it an oval) */
+    position: relative;
+    flex-direction: column; align-items: center;
+    gap: 0; padding: 0;
+  }
+  .teddy-only { margin-bottom: .75rem; }
+  .teddy-image {
+    flex: none;
+    width: var(--teddy-w); height: var(--teddy-d);
+    border-radius: 50%;
+    clip-path: inset(0 0 50% 0);
+    margin-top: calc(-1rem - var(--dome-rise, 40px));
+    padding-top: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .teddy-image::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 2px solid rgba(136, 253, 243, 0.527);
+    pointer-events: none;
+  }
+  .teddy-image img {
+    border-radius: 50%;
+    margin-top: -11px;
+    padding-top: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .teddy-image::after { border-radius: 50%; }
+
+  .scroll-hint {
+    position: absolute; top: -.6rem;
+    font-family: var(--humanist); font-size: .7rem; letter-spacing: .05em;
+    color: var(--ink); opacity: .55; pointer-events: none;
+  }
+  .scroll-hint.left  { left: 0; }
+  .scroll-hint.right { right: 0; }
+
+  .teddy-message {
+    position: relative; z-index: 2;
+    width: 100%;
+    margin-top: calc(var(--teddy-d) * -.50);      /* overlaps the bottom of the picture */
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .teddy-message p,
+  .teddy-message li { font-size: .95rem; line-height: 1.3; }
+  .teddy-list { margin-top: .6rem; }
+}
+
+
+/* =========================================
+   IN BETWEEN (601px to 700px)
+========================================= */
+@media (min-width: 601px) and (max-width: 700px) {
+  .teddy-section { flex-direction: column; gap: 1.5rem; padding: 1rem; }
+  .teddy-image { flex-basis: auto; width: 220px; height: 220px; }
+  .teddy-message { width: 100%; }
+  .teddy-message p { font-size: 1rem; }
+}
+
+
+/* =========================================
+   WIDER THAN MOBILE
+========================================= */
+@media (min-width: 601px) {
+  .header-decos { display: block; position: relative; height: 0; } 
+  .scroll-hint {display: block; position: absolute; top: -.6rem;
+  /* rest unchanged */
+} 
+.teddy-only { display: none; }
+.teddy-list { font-weight: 300; line-height: 1.4; }
 }
 
 
 
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 700px) {
-
-    .teddy-section {
-        flex-direction: column;
-        gap: 1.5rem;
-        padding: 1rem;
-    }
-
-    .teddy-image {
-        flex-basis: auto;
-        width: 220px;
-        height: 220px;
-    }
-
-    .teddy-message {
-        width: 100%;
-    }
-
-    .teddy-message p {
-        font-size: 1rem;
-    }
+@media (min-width: 601px) {
+  .header-decos { display: block; position: relative; height: 0; }
+  .scroll-hint {display: block; position: absolute; top: -.6rem;}
+  .teddy-only { display: none; }
+  .teddy-list { margin-top: 0; font-weight: 300; line-height: 1.4; }
+  .teddy-list li { display: flex; align-items: flex-start; gap: .5rem; }
+  .teddy-list li + li { margin-top: .6rem; }
+  .bullet-icon { display: block; flex: none; width: 1rem; height: 1rem; margin-top: .1em; }
 }
