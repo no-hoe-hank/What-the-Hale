@@ -9,6 +9,26 @@ document.getElementById("year").textContent = new Date().getFullYear();
 function showTab(name) {
   if (!TABS[name]) name = "home";
   content.innerHTML = TABS[name]();
+  
+  if (name !== "home") {
+    // games = clown1, stats = clown2, and so on in tab order
+    const n = [...tabButtons].findIndex((b) => b.dataset.tab === name);
+    const pageTitle = content.querySelector("h2");
+    const teddyTitle = pageTitle?.textContent.trim() || name;
+    pageTitle?.classList.add("tab-page-title");
+    content.insertAdjacentHTML("afterbegin", `
+      <div class="teddy-section teddy-only">
+        <div class="teddy-image">
+          <img src="images/clown${n}.png" alt="Teddy" onerror="this.onerror=null;this.src='images/clown.png'">
+        </div>
+        ${renderTeddyMessage(name, teddyTitle)}
+      </div>`);
+  }
+  //content.querySelector(".teddy-section").insertAdjacentHTML("beforeend", `
+    //<span class="scroll-hint left" aria-hidden="true">‹ scroll</span>
+    //<span class="scroll-hint right" aria-hidden="true">scroll ›</span>`);
+
+
   tabButtons.forEach((button) => {
     const isActive = button.dataset.tab === name;
     button.classList.toggle("active", isActive);
@@ -41,7 +61,6 @@ function showTab(name) {
 const statsController = createStatsController();
 const moneyButtons = createMoneyButtons({ url: C.VENMO_URL, label: "pay me money" });
 const bubbleField = createBubbleField({ ids: C.BUBBLE_IMAGE_IDS });
-
 
 
 
