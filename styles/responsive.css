@@ -177,19 +177,8 @@
    WIDER THAN MOBILE
 ========================================= */
 @media (min-width: 601px) {
-  .header-decos { display: block; position: relative; height: 0; } 
-  .scroll-hint {display: block; position: absolute; top: -.6rem;
-  /* rest unchanged */
-} 
-.teddy-only { display: none; }
-.teddy-list { font-weight: 300; line-height: 1.4; }
-}
-
-
-
-@media (min-width: 601px) {
   .header-decos { display: block; position: relative; height: 0; }
-  .scroll-hint {display: block; position: absolute; top: -.6rem;}
+  .scroll-hint { display: block; position: absolute; top: -.6rem; }
   .teddy-only { display: none; }
   .teddy-list { margin-top: 0; font-weight: 300; line-height: 1.4; }
   .teddy-list li { display: flex; align-items: flex-start; gap: .5rem; }
