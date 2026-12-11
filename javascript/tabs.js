@@ -188,7 +188,13 @@ const TABS = {
     </div>`,
 
   videos: () => `
-    <h2>Videos</h2>
+    <div class="teddy-section">
+      <div class="teddy-image">
+          <img src="images/clown.png" alt="Teddy">
+      </div>
+      ${renderTeddyMessage("videos", "My Filmography!!")}
+    </div>
+    <h2 style="margin-top: 1em;text-align: center;">Videos</h2>
     <div class="grid-2">
       ${C.YOUTUBE_EMBED_IDS.map(id => `
         <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${id}" title="YouTube video" allowfullscreen loading="lazy"></iframe></div>`).join("")}
@@ -203,7 +209,6 @@ const TABS = {
           <button class="btn btn-orange" id="bubble-release" type="button">Bubble me!</button>
           <p>Double-click (or double-tap) a bubble to pop it.</p>
         </div>
-
       </div>
       <a class="glossy-3d-box" href="${C.PICTURES_URL}" target="_blank" rel="noopener">
           <img src="${GRAY_WAVE_IMG}" alt="Open the picture folder on Google Drive">
