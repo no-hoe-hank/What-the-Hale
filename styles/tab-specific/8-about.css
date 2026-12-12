@@ -4,7 +4,108 @@
 .about-img { border: 3px solid var(--ink); image-rendering: pixelated; box-shadow: 4px 4px 0 var(--sky-deep); margin: .4rem 1.2rem 1rem 0; }
 .about-img.left  { float: left; }
 .about-img.right { float: right; margin: .4rem 0 1rem 1.2rem; }
-.about-img.sm { width: 140px; } .about-img.md { width: 260px; } .about-img.lg { width: 420px; }
+.about-img.sm { width: 140px; } .about-img.md { width: 260px; } .about-img.lg { width: 450px; }
+
+.about-img2 { border: 3px #ffffff00; image-rendering: auto; box-shadow: 4px 4px 0 #ffffff00; margin: .4rem 1.2rem 1rem 0; }
+.about-img2.left  { float: left; }
+.about-img2.right { float: right; margin: .4rem 0 1rem 1.2rem; }
+.about-img2.sm { width: 140px; } .about-img2.md { width: 270px; } .about-img2.lg { width: 420px; }
+
 .about::after { content: ""; display: block; clear: both; }
 
+.aero-wizard-orb {
+  position: relative;
+  display: inline-block;
+  width: 300px; /* Adjust to fit your layout */
+  height: 410px;
+  
+  /* Matches the pill/oval shape in your image */
+  border-radius: 50% / 40%; 
+  overflow: hidden;
+  
+  /* Wizardry: Gold and Arcane Cyan outer glow
+  4px solid rgba(90, 45, 5, 0.85); 
+  3px solid rgba(255, 223, 128, 0.85)*/
+  border: 4px solid rgba(90, 45, 5, 0.85);
+  background: linear-gradient(145deg, #c8f3a5 0%, #72c77a 48%, #287f62 100%);
+  box-shadow: 
+   /* 0 0 25px rgba(0, 225, 255, 0.5),      /* Aero cyan aura /
+    0 0 50px rgba(138, 43, 226, 0.35),    /* Mystic purple outer haze /
+    inset 0 0 25px rgba(255, 255, 255, 0.9); /* Inner crystal glow */
+
+    0 0 25px rgba(140, 135, 197, 0.5), 
+    0 0 50px rgba(138, 43, 226, 0.35),
+    inset 0 0 25px rgba(255, 255, 255, 0.9);
+    
+  /* Subtle floating animation */
+  animation: levitate 5s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Hover effect: Powering up the spell */
+.aero-wizard-orb:hover {
+  transform: scale(1.03);
+  background: linear-gradient(145deg, #e1b5ff 0%, #a66be0 48%, #6337a6 100%);
+  box-shadow: 
+    0 0 35px rgba(190, 120, 255, 0.8),
+    0 0 70px rgba(138, 43, 226, 0.5),
+    inset 0 0 30px rgba(255, 255, 255, 1);
+}
+
+.aero-wizard-orb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Slightly boosts saturation and brightness to match Y2K/Aero vibrancy */
+  filter: contrast(1.06) saturate(1.2) brightness(1.04);
+}
+
+/* FRUTIGER AERO: Top glossy "gel/glass" reflection */
+.aero-wizard-orb::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: -10%;
+  width: 120%;
+  height: 55%;
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 255, 255, 0.75) 0%, 
+    rgba(255, 255, 255, 0.25) 55%, 
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 50%;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* WIZARDRY + AERO: Bottom aquatic/arcane rim light & floating sparkles */
+.aero-wizard-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* Creates a glowing cyan/gold inner rim + tiny radial "magic orb" bokeh dots */
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.8) 0px, transparent 3px),
+    radial-gradient(circle at 78% 35%, rgba(255, 238, 170, 0.9) 0px, transparent 4px),
+    radial-gradient(circle at 20% 70%, rgba(120, 255, 240, 0.8) 0px, transparent 5px),
+    radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.8) 0px, transparent 2px),
+    radial-gradient(circle at 50% 95%, rgba(0, 240, 255, 0.45) 0%, transparent 60%);
+  box-shadow: inset 0 -15px 25px rgba(0, 210, 255, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Gentle magical bobbing motion /
+@keyframes levitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+*/
 
