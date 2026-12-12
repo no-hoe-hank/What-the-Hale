@@ -28,21 +28,21 @@ function createScoreChart(canvas) {
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
   };
 
-  // The y-axis range: fits every value visible this week, with a little padding
+  // Keep the baseline at zero and size the upper bound to the highest score
+  // visible this week, so the leader's score drives the scale without clipping others.
   function targetDomain() {
     const t0 = Date.now() - 6 * DAY;
-    let lo = Infinity, hi = -Infinity;
+    let hi = 0;
     for (const p of players) {
       const vals = [p.score, ...p.hist.filter(([t]) => t > t0).map(([, v]) => v)];
       const carry = p.hist.filter(([t]) => t <= t0).pop();
       if (carry) vals.push(carry[1]);
-      for (const v of vals) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      for (const v of vals) hi = Math.max(hi, v);
     }
-    if (!isFinite(lo)) return { lo: 0, hi: 100 };
-    const span = hi - lo || Math.max(1, hi * 0.1);
-    lo -= span * 0.1; hi += span * 0.1;
-    const step = niceStep((hi - lo) / 4);
-    return { lo: Math.max(0, Math.floor(lo / step) * step), hi: Math.ceil(hi / step) * step };
+    if (!Number.isFinite(hi) || hi <= 0) return { lo: 0, hi: 100 };
+    const paddedHi = hi * 1.1;
+    const step = niceStep(paddedHi / 4);
+    return { lo: 0, hi: Math.ceil(paddedHi / step) * step };
   }
 
   function setData(list) {
