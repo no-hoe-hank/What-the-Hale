@@ -220,7 +220,9 @@ const TABS = {
     <div class="glossy-3d-box">
     <img src="${MBLAST_IMG}" alt="Maddy Blast logo">
     </div>
-  
+    <div class="aero-wizard-orb">
+    <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
+    </div>
   
   `,
 
@@ -232,26 +234,41 @@ const TABS = {
       : `<div class="card" style="max-width:420px"><img src="${FISH_IMG}" alt="A fish"></div>`}`,
 
       //class="humanist";style="text-align: center;"
+            //<img class="about-img left md" src="${WIZARD_IMG}" alt="Big wizard">
+            //https://drive.google.com/file/d/1BllzqpQKTXyC0nZEXHqDvribh4sbCw3Q/view?usp=drive_link
+            //`https://lh3.googleusercontent.com/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-
+
+            //https://drive.google.com/file/d/1tP3-iv-ESHiMxEdgtq2H__Kw48ZBlmN3/view?usp=sharing
+            //https://drive.google.com/file/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-/view?usp=drive_link
+            //https://lh3.googleusercontent.com/d/1392Y7f4zsr14CZ0IHMOS99mHT0P0_jIZ
+            //https://drive.google.com/file/d/1392Y7f4zsr14CZ0IHMOS99mHT0P0_jIZ/view?usp=sharing
+            //
+
   about: () => `
     <div class="about">
       <h2 style="text-align: center;">About Me</h2>
-      <img class="about-img lg" src="${FISH_IMG}" alt="Big fish">
+      <div class="aero-wizard-orb">
+      <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
+      </div>
+      <img class="about-img2 left md" src="${JESTER_IMG}" alt="Small jester" style="margin-top: 3em">
+      <img class="about-img2 right md" src="${EAGLE_IMG}" alt="medium eagle">
       <p class="humanist">Many of those who know me are, by extension, familiar with my record of philanthropy, animal philanthropy, catching bullets with my bare hands, and rescuing babies from very tall burning buildings. Oddly enough, those things have a near-limitless supply of babies, and stranger still, I'm always standing right there to catch them.</p>
       <p class="humanist">Anyway.</p>
-      <img class="about-img right sm" src="${FISH_IMG}" alt="Small fish">
+      <img class="about-img right sm" src="https://lh3.googleusercontent.com/d/1BllzqpQKTXyC0nZEXHqDvribh4sbCw3Q" alt="Small fish">
       <p class="humanist">I'll start with my birth, because I don't remember anything before that. </p>
       <p class="humanist">In the winter of 2005, in a remote corner of Buncombe County, North Carolina, I was to be born in a one-room cabin that my parents hewed by hand. As my mother went into labor, a brutal blizzard descended on our modest hand-hewn homestead. The snow piled up quickly, ferociously. By Noon, all of the short folk amongst us were lost.</p> 
       <p class="humanist">But that didn't stop me.</p> 
       <p class="humanist">When the moment was right, I took a deep breath, brushed myself off, and leapt from the womb.</p> 
-      <img class="about-img left md" src="${FISH_IMG}" alt="Fish">
+      <img class="about-img left md" style="width: 250px" src="https://lh3.googleusercontent.com/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-" alt="Fish">
       <p class="humanist">Unfortunately, at that very moment, my father was testing whether our door still worked, which, of course means opening it, leaving it open, and then walking away. He couldn't have known that I'd arrive into this world with such a powerful velocity that I would shoot across the room, out the door, and into several feet of snow.</p>
       <p class="humanist">Naturally, as I slid, I frantically scanned my surroundings for something that might get me out of this mess. Success! Deftly, I nabbed two small, flat sticks, climbed aboard and rode them all the way down the mountain.</p> 
       <p class="humanist">And that is the story of how I learned to ski.</p> 
-      <img class="about-img left sm" src="${FISH_IMG}" alt="Small fish">
       <p class="humanist">Curiously, when I reached the bottom, naked, gooped up, riding hand-hewn skis, I ran into three very wise-looking men. They informed me they were searching for a newborn. They showed me the gifts intended for said newborn, but I reminded them that babies are probably not very interested in perfumes and precious metals. They had not anticipated this.</p>
       <p class="humanist">Then we bid our farewells. They told me I was a very smart dog, and I wished them the best of luck finding their Mariah. And then I flew all the way back to my house.</p>
       <p class="humanist">I'm kidding, that was a lie. I walked. I would never lie to you!</p>
-      <img class="about-img right md" src="${FISH_IMG}" alt="Fish">
+      <img class="about-img right md" src="https://lh3.googleusercontent.com/d/1tP3-iv-ESHiMxEdgtq2H__Kw48ZBlmN3" alt="Fish">
+      <img class="about-img left lg" src="https://lh3.googleusercontent.com/d/1392Y7f4zsr14CZ0IHMOS99mHT0P0_jIZ" alt="Fish">
+
 
       </div>`,
 //https://drive.google.com/file/d/1O8jyeywEdYfM6Dba2hFuORIqq5KguhJQ/view?usp=drive_link
