@@ -27,6 +27,10 @@ const MBLAST_IMG = "images/blast-logo.png";
 const DONATE_IMG = "images/donate.png";
 const MERMAID_IMG = "images/mermaid.png";
 const GRAY_WAVE_IMG = "images/grey.png";
+const WIZARD_IMG = "images/wizard.png";
+const JESTER_IMG = "images/jester.png";
+const EAGLE_IMG = "images/eagle.png";
+
 const DB_URL = "https://maddy-blast-default-rtdb.firebaseio.com";
 
 
