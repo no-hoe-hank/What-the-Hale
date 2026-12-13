@@ -5,6 +5,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 //const statsController = createStatsController();
 //const moneyButtons = createMoneyButtons({ url: C.VENMO_URL, label: "pay me money" });
+const TEDDY_ON_DESKTOP = ["videos"]; 
 
 function showTab(name) {
   if (!TABS[name]) name = "home";
@@ -14,10 +15,9 @@ function showTab(name) {
     // games = clown1, stats = clown2, and so on in tab order
     const n = [...tabButtons].findIndex((b) => b.dataset.tab === name);
     const pageTitle = content.querySelector("h2");
-    const teddyTitle = pageTitle?.textContent.trim() || name;
-    pageTitle?.classList.add("tab-page-title");
+    const teddyTitle = TEDDY_COPY[name]?.title || pageTitle?.textContent.trim() || name;    pageTitle?.classList.add("tab-page-title");
     content.insertAdjacentHTML("afterbegin", `
-      <div class="teddy-section teddy-only">
+      <div class="teddy-section teddy-injected${TEDDY_ON_DESKTOP.includes(name) ? "" : " teddy-only"}">
         <div class="teddy-image">
           <img src="images/clown${n}.png" alt="Teddy" onerror="this.onerror=null;this.src='images/clown.png'">
         </div>
