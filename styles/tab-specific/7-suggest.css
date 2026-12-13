@@ -1,0 +1,22 @@
+/* ---------- guestbook (suggestions tab) ---------- */
+/* The guestbook is another website inside a frame, so its own logo and layout can't be restyled from here.
+   What CAN be done is to shrink it and/or slide its top part out of view with these three numbers. */
+.guestbook-frame {
+  --gb-scale: .8;        /* 1 = full size. Lower = smaller logo and text, so more fits without scrolling */
+  --gb-crop-top: 0px;    /* raise this (try 60px, 100px...) to slide the top of the guestbook, where the logo is, out of view */
+  --gb-height: clamp(440px, calc(100vh - 380px), 720px);   /* fits under the header on most screens */
+  position: relative; width: min(100%, 760px); height: var(--gb-height);
+  margin: 1rem auto; overflow: hidden; background: #fff;
+  border: 3px solid #fff; border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--sky-deep), 5px 5px 0 3px var(--ink), 0 10px 24px rgba(0, 60, 120, .3);
+}
+.guestbook-frame iframe {
+  position: absolute; left: 0; top: calc(-1 * var(--gb-crop-top));
+  width: calc(100% / var(--gb-scale));
+  height: calc((100% + var(--gb-crop-top)) / var(--gb-scale));
+  border: 0; transform: scale(var(--gb-scale)); transform-origin: 0 0;
+}
+@media (max-width: 600px) {
+  .guestbook-frame { --gb-scale: .7; --gb-height: 72vh; }
+  .teddy-injected { margin-bottom: .75rem; }      /* spacing under the phone teddy message (videos tab now uses the same one) */
+}
