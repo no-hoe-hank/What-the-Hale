@@ -25,6 +25,7 @@ const TEDDY_COPY = {
     ]
   },
   videos: {
+    title: "My Filmography!!",   
     paragraph: "My Filmography!!",
     bullets: [
       { icon: "down.png", text: "I post my super sick video projects here" },
@@ -188,33 +189,35 @@ const TABS = {
     </div>`,
 
   videos: () => `
-    <div class="teddy-section">
-      <div class="teddy-image">
-          <img src="images/clown.png" alt="Teddy">
-      </div>
-      ${renderTeddyMessage("videos", "My Filmography!!")}
-    </div>
     <h2 style="margin-top: 1em;text-align: center;">Videos</h2>
     <div class="grid-2">
       ${C.YOUTUBE_EMBED_IDS.map(id => `
         <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${id}" title="YouTube video" allowfullscreen loading="lazy"></iframe></div>`).join("")}
     </div>`,
 
-  pictures: () => `
-    <h2 style="text-align: center;">Pictures</h2>
-    <div class="grid-2">
-      <div> 
-        <p class="humanist" style="text-align: center;">Open the full album on Google Drive</p>
-        <div class="bubble-bar">
-          <button class="btn btn-orange" id="bubble-release" type="button">Bubble me!</button>
-          <p>Double-click (or double-tap) a bubble to pop it.</p>
-        </div>
-      </div>
-      <a class="glossy-3d-box" href="${C.PICTURES_URL}" target="_blank" rel="noopener">
-          <img src="${GRAY_WAVE_IMG}" alt="Open the picture folder on Google Drive">
+pictures: () => `
+    <h2 style="text-align: center; font-size: 2rem;">Pictures</h2>
+    <p class="humanist" style="text-align: center;">Two whole ways to see my photos. You're living large!</p>
+    <div class="pic-choices">
+      <a class="pic-tile" href="${C.PICTURES_URL}" target="_blank" rel="noopener">
+        <div class="glossy-3d-box"><img src="${GRAY_WAVE_IMG}" alt=""></div>
+        <h3>The Photo Album</h3>
+        <p class="humanist">here are all my digi-cam photos! how convienent!<br><span class="pic-lock">🔒 password required!!</span></p>
+        <span class="btn btn-orange pic-btn">open the album ›</span>
       </a>
+      <div class="pic-tile">
+        <div class="pic-art pic-orbs" aria-hidden="true">
+          <span class="orb" style="--c:255,105,180; --s:64px; left:8%;  top:16%"></span>
+          <span class="orb" style="--c:160,110,255; --s:44px; left:30%; top:56%; animation-delay:-1.3s"></span>
+          <span class="orb" style="--c:70,215,140;  --s:80px; left:52%; top:12%; animation-delay:-2.1s"></span>
+          <span class="orb" style="--c:94,200,255;  --s:50px; left:78%; top:50%; animation-delay:-.6s"></span>
+          <span class="orb" style="--c:255,235,110; --s:34px; left:68%; top:8%;  animation-delay:-3s"></span>
+        </div>
+        <h3>Pop Some Bubbles</h3>
+        <p class="humanist">release bubbles!!! (double-click to pop them)</p>
+        <button class="btn btn-orange pic-btn" id="bubble-release" type="button">Bubble me!</button>
       </div>
-    `,
+    </div>`,
 
   blog: () => `<h2>Blog</h2>
     <div class="glossy-3d-box">
@@ -228,10 +231,11 @@ const TABS = {
 
   suggestions: () => `
     <h2>Suggestions</h2>
-    <p>Got an idea for a game, video or anything else? Tell me.</p>
-    ${C.SUGGESTIONS_FORM_URL
-      ? `<a class="card" href="${C.SUGGESTIONS_FORM_URL}" target="_blank" rel="noopener"><img src="${FISH_IMG}" alt="Send a suggestion"></a>`
-      : `<div class="card" style="max-width:420px"><img src="${FISH_IMG}" alt="A fish"></div>`}`,
+    <p class="humanist">Got an idea for a game, video or anything else? Tell me.</p>
+    <div class="guestbook-frame">
+      <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
+    </div>`,
+    
 
       //class="humanist";style="text-align: center;"
             //<img class="about-img left md" src="${WIZARD_IMG}" alt="Big wizard">
@@ -240,8 +244,9 @@ const TABS = {
 
             //https://drive.google.com/file/d/1tP3-iv-ESHiMxEdgtq2H__Kw48ZBlmN3/view?usp=sharing
             //https://drive.google.com/file/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-/view?usp=drive_link
-            //https://lh3.googleusercontent.com/d/1392Y7f4zsr14CZ0IHMOS99mHT0P0_jIZ
+            //https://lh3.googleusercontent.com/d/1hReGZqRBUeOKi14p7dJdQ0wxchaU-Q9c
             //https://drive.google.com/file/d/1392Y7f4zsr14CZ0IHMOS99mHT0P0_jIZ/view?usp=sharing
+            //https://drive.google.com/file/d/1hReGZqRBUeOKi14p7dJdQ0wxchaU-Q9c/view?usp=sharing
             //
 
   about: () => `
