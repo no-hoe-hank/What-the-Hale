@@ -34,6 +34,14 @@ const EAGLE_IMG = "images/eagle.png";
 const DB_URL = "https://maddy-blast-default-rtdb.firebaseio.com";
 
 
+/**
+ * 
+ *     /${C.SUGGESTIONS_FORM_URL
+   //   ? `<a class="card" href="${C.SUGGESTIONS_FORM_URL}" target="_blank" rel="noopener"><img src="${FISH_IMG}" alt="Send a suggestion"></a>`
+   //   : `<div class="card" style="max-width:420px"><img src="${FISH_IMG}" alt="A fish"></div>`
+ //   }
+ */
+
 /*
 git status -s images
 git add images\donate.png                         
