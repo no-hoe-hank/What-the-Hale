@@ -263,7 +263,7 @@ pictures: () => `
       <p class="humanist">I'll start with my birth, because I don't remember anything before that. </p>
       <p class="humanist">In the winter of 2005, in a remote corner of Buncombe County, North Carolina, I was to be born in a one-room cabin that my parents hewed by hand. As my mother went into labor, a brutal blizzard descended on our modest hand-hewn homestead. The snow piled up quickly, ferociously. By Noon, all of the short folk amongst us were lost.</p> 
       <p class="humanist">But that didn't stop me.</p> 
-      <p class="humanist">When the moment was right, I took a deep breath, brushed myself off, and leapt from the womb.</p> 
+      <p class="humanist">When the moment was right, I took a deep breath, brushed myself off, and <i>leapt</i> from the womb.</p> 
       <img class="about-img left md" style="width: 250px" src="https://lh3.googleusercontent.com/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-" alt="Fish">
       <p class="humanist">Unfortunately, at that very moment, my father was testing whether our door still worked, which, of course means opening it, leaving it open, and then walking away. He couldn't have known that I'd arrive into this world with such a powerful velocity that I would shoot across the room, out the door, and into several feet of snow.</p>
       <p class="humanist">Naturally, as I slid, I frantically scanned my surroundings for something that might get me out of this mess. Success! Deftly, I nabbed two small, flat sticks, climbed aboard and rode them all the way down the mountain.</p> 
