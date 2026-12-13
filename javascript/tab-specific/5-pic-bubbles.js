@@ -275,3 +275,70 @@ function createBubbleField({ ids }) {
 
   return { start, stop, release };
 }
+
+
+(function () {
+  const albumHref = () => new URL(C.PICTURES_URL).href;
+  let opener = null;
+
+  // Catch every click on a link to the album, wherever it is on the page
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest && e.target.closest("a[href]");
+    if (!link || link.href !== albumHref()) return;
+    e.preventDefault();
+    opener = link;
+    openGate();
+  }, true);
+
+  function openGate() {
+    if (document.querySelector(".gate-overlay")) return;
+    const overlay = document.createElement("div");
+    overlay.className = "lb-overlay gate-overlay";
+    overlay.innerHTML = `
+      <form class="lb-dialog gate-dialog" role="dialog" aria-modal="true" aria-labelledby="gate-title" autocomplete="off">
+        <div class="lb-head">
+          <h3 id="gate-title">Password, please</h3>
+          <button class="lb-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="gate-body">
+          <p>Type the password to open this link.</p>
+          <input class="gate-input" type="password" inputmode="numeric" autocomplete="off" aria-label="Password" aria-describedby="gate-msg">
+          <p class="gate-msg" id="gate-msg" role="alert"></p>
+          <button class="btn btn-orange" type="submit">Let me in</button>
+        </div>
+      </form>`;
+    document.body.appendChild(overlay);
+
+    const form = overlay.querySelector("form");
+    const input = overlay.querySelector(".gate-input");
+    const msg = overlay.querySelector(".gate-msg");
+
+    function close() {
+      overlay.remove();
+      document.removeEventListener("keydown", onKey);
+      opener?.focus();
+    }
+    function onKey(e) { if (e.key === "Escape") close(); }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = input.value.trim();
+      const dest = code === "1116" ? C.PICTURES_URL : code === "1234" ? C.MADDY_BLAST_URL : null;
+      if (!dest) {
+        msg.textContent = "Sorry, that's not it. Try again!";
+        input.value = "";
+        input.classList.remove("gate-shake");
+        void input.offsetWidth;                 // restart the shake
+        input.classList.add("gate-shake");
+        input.focus();
+        return;
+      }
+      close();
+      window.open(dest, "_blank", "noopener");  // opened straight from the click so pop-up blockers allow it
+    });
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    overlay.querySelector(".lb-close").addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    input.focus();
+  }
+})();
