@@ -128,7 +128,9 @@ function createScoreChart(canvas) {
       ctx.strokeStyle = "rgba(6,48,79,.22)";
       ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
       ctx.fillStyle = INK;
-      ctx.fillText(Math.round(v).toLocaleString(), L - 6, y);
+      const compactNumber = (n) => n >= 1_000 ? `${Math.round(n / 100) / 10}k` : n.toLocaleString();
+      ctx.fillText(compactNumber(v), L - 6, y);
+      //ctx.fillText(Math.round(v).toLocaleString(), L - 6, y);
     }
 
     // time axis: a line at each midnight, labelled with the weekday; these scroll left as time passes
