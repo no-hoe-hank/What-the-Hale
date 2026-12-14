@@ -20,3 +20,192 @@
   .guestbook-frame { --gb-scale: .7; --gb-height: 72vh; }
   .teddy-injected { margin-bottom: .75rem; }      /* spacing under the phone teddy message (videos tab now uses the same one) */
 }
+
+/* =====================================================================
+   CHATBOARD: a fake, read-only Frutiger Aero chat window.
+   Nothing here is generated: every message, user and system line is plain HTML
+   that you write (or copy and paste) yourself. See chatboard-example.html.
+   Add this to the end of your CSS.
+   ===================================================================== */
+
+.chatboard {
+  --cb-height: 440px;                       /* the message area scrolls if the chat is taller than this */
+  position: relative;
+  display: flex; flex-direction: column;
+  width: min(100%, 760px);
+  margin: 1.2rem auto;
+  overflow: hidden;
+  font-family: var(--humanist); font-size: 1rem; color: var(--ink);
+  background: linear-gradient(180deg, #dff6ff, #bfe9fb);
+  border: 3px solid #fff; border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--sky-deep), 6px 6px 0 3px var(--ink), 0 14px 30px rgba(0, 80, 150, .35);
+}
+
+/* ---- title bar ---- */
+.cb-titlebar {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .45rem .7rem;
+  font-family: var(--px); font-size: .62rem; color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 40, 90, .6);
+  background: var(--gloss), linear-gradient(180deg, #62cffb, #1c8fe0 55%, #0a6fc4);
+  border-bottom: 2px solid rgba(255, 255, 255, .85);
+}
+.cb-orb {
+  width: 1.1rem; height: 1.1rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff, #8fe8ff 40%, #1aa0e8);
+  box-shadow: 0 0 6px rgba(255, 255, 255, .9);
+}
+.cb-title { flex: 1; }
+.cb-controls { display: flex; gap: .3rem; }
+.cb-btn {
+  display: grid; place-items: center;
+  width: 1.4rem; height: 1.05rem; border-radius: 4px;
+  font: 700 .62rem/1 var(--humanist); color: #fff; text-shadow: none;
+  border: 1px solid rgba(255, 255, 255, .9);
+  background: var(--gloss), linear-gradient(#8fdcff, #2a9be0);
+}
+.cb-btn.min::before   { content: "–"; }
+.cb-btn.max::before   { content: "▢"; }
+.cb-btn.close         { width: 1.9rem; background: var(--gloss), linear-gradient(#ff9a8a, #d93a22); }
+.cb-btn.close::before { content: "✕"; }
+
+/* ---- topic line ---- */
+.cb-topic {
+  padding: .35rem .8rem; font-size: .88rem;
+  background: linear-gradient(180deg, #f6fdff, #d6f1fc);
+  border-bottom: 1px solid rgba(10, 127, 214, .35);
+}
+.cb-topic b { color: var(--sky-deep); }
+
+/* ---- layout: people on the left, messages on the right ---- */
+.cb-body { display: flex; min-height: 0; }
+
+.cb-users {
+  flex: 0 0 168px; padding: .7rem .6rem;
+  border-right: 2px solid rgba(255, 255, 255, .9);
+  background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(170,225,248,.55));
+}
+.cb-users-title { margin: 0 0 .6rem; font-family: var(--px); font-size: .5rem; letter-spacing: .05em; color: var(--sky-deep); }
+.cb-user { display: flex; align-items: center; gap: .5rem; padding: .25rem .3rem; margin-bottom: .2rem; border-radius: 8px; font-size: .92rem; }
+.cb-user:hover { background: rgba(255, 255, 255, .55); }
+.cb-user .chat-pfp { width: 1.7rem; height: 1.7rem; border-width: 1.5px; }
+.cb-user-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-dot {
+  width: .65rem; height: .65rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.95);
+  background: radial-gradient(circle at 35% 30%, #fff, #9aa 60%);
+  box-shadow: 0 0 4px rgba(0, 0, 0, .25);
+}
+.cb-dot.online { background: radial-gradient(circle at 35% 30%, #eaffd0, #3fd13f 65%); box-shadow: 0 0 6px #5be05b; }
+.cb-dot.away   { background: radial-gradient(circle at 35% 30%, #fff1cc, #ffa51f 65%); box-shadow: 0 0 6px #ffb84a; }
+
+/* ---- message area ---- */
+.cb-feed {
+  flex: 1; min-width: 0; max-height: var(--cb-height); overflow-y: auto;
+  display: flex; flex-direction: column; gap: .8rem; padding: .9rem;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255,255,255,.8), transparent 45%),
+    repeating-linear-gradient(0deg,  rgba(10,127,214,.07) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(10,127,214,.07) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, #f0fbff, #cdeefb);
+  scrollbar-color: #4fbdf0 #dff3fb;
+}
+.cb-feed::-webkit-scrollbar { width: 12px; }
+.cb-feed::-webkit-scrollbar-track { background: #dff3fb; }
+.cb-feed::-webkit-scrollbar-thumb { border: 2px solid #dff3fb; border-radius: 99px; background: linear-gradient(90deg, #8fe0ff, #2a9be0); }
+
+/* small centred lines: "x joined the room", dates */
+.cb-system {
+  align-self: center; padding: .15rem .85rem; font-size: .8rem;
+  color: rgba(6, 48, 79, .75);
+  background: rgba(255, 255, 255, .65); border: 1px solid rgba(10, 127, 214, .3); border-radius: 999px;
+}
+.cb-date { display: flex; align-items: center; gap: .6rem; font-family: var(--px); font-size: .5rem; color: var(--sky-deep); }
+.cb-date::before, .cb-date::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(10,127,214,.45), transparent); }
+
+/* ---- one message ---- */
+.chat-msg { display: flex; align-items: flex-start; gap: .6rem; max-width: 88%; }
+.chat-msg.is-me { flex-direction: row-reverse; margin-left: auto; }
+.chat-main { min-width: 0; }
+.chat-meta { display: flex; align-items: baseline; gap: .5rem; }
+.is-me .chat-meta { justify-content: flex-end; }
+.chat-name { font-weight: 700; color: color-mix(in srgb, var(--pfp-color, #35a7ff) 65%, #06304f); }
+.chat-time { font-family: var(--body); font-size: .95rem; opacity: .65; }
+
+.chat-bubble {
+  margin: .2rem 0 0; padding: .55rem .85rem; line-height: 1.35; overflow-wrap: anywhere;
+  border: 1.5px solid rgba(255, 255, 255, .95);
+  border-left: 4px solid var(--pfp-color, #35a7ff);
+  border-radius: 4px 14px 14px 14px;
+  background: var(--gloss), linear-gradient(180deg, #fff, #d9f1fc);
+  box-shadow: 0 2px 6px rgba(0, 70, 130, .25), inset 0 -2px 4px rgba(10, 127, 214, .15);
+}
+.chat-bubble + .chat-bubble { margin-top: .3rem; }              /* several bubbles in a row from the same person */
+.is-me .chat-bubble {
+  border-left-color: rgba(255, 255, 255, .95); border-right: 4px solid var(--pfp-color, #ff8a1f);
+  border-radius: 14px 4px 14px 14px; color: #4a1f00;
+  background: var(--gloss), linear-gradient(180deg, #ffe2bf, #ffa24a);
+}
+
+/* profile picture: icon1.png, turned greyscale and then washed with one colour */
+.chat-pfp {
+  position: relative; isolation: isolate; flex: none; overflow: hidden;
+  width: 2.7rem; height: 2.7rem;
+  border: 2px solid #fff; border-radius: 28%;
+  background: linear-gradient(160deg, #e6e6e6, #8a8a8a);
+  box-shadow: 0 0 0 1.5px rgba(10, 100, 170, .6), 0 3px 6px rgba(0, 50, 100, .35);
+}
+.chat-pfp img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.chat-pfp::after  { content: ""; position: absolute; inset: 0; background: var(--pfp-color, #35a7ff); mix-blend-mode: color; }
+.chat-pfp::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 45%); }
+
+/* colour choices: put one of these on a .chat-msg or .cb-user, or set  style="--pfp-color:#hex"  yourself */
+.pfp-blue   { --pfp-color: #35a7ff; }
+.pfp-pink   { --pfp-color: #ff5fb0; }
+.pfp-purple { --pfp-color: #9a6bff; }
+.pfp-green  { --pfp-color: #35cf80; }
+.pfp-orange { --pfp-color: #ff8a1f; }
+.pfp-red    { --pfp-color: #ff4d4d; }
+.pfp-teal   { --pfp-color: #1fd1c8; }
+.pfp-yellow { --pfp-color: #ffd23f; }
+
+/* "someone is typing..." */
+.cb-typing { align-self: flex-start; display: flex; align-items: center; gap: .35rem; padding: .3rem .8rem; font-size: .85rem; color: rgba(6,48,79,.7); border: 1px solid rgba(10,127,214,.3); border-radius: 999px; background: rgba(255,255,255,.7); }
+.cb-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--sky-deep); animation: cb-dot 1.2s ease-in-out infinite; }
+.cb-typing i:nth-child(2) { animation-delay: .15s; }
+.cb-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes cb-dot { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cb-typing i { animation: none; } }
+
+/* ---- fake input bar (read-only) ---- */
+.cb-inputbar { display: flex; gap: .6rem; padding: .6rem .8rem; border-top: 2px solid rgba(255,255,255,.9); background: linear-gradient(180deg, #e9f8ff, #b9e4f7); }
+.cb-input {
+  flex: 1; padding: .5rem .95rem; font-style: italic; cursor: not-allowed; color: rgba(6, 48, 79, .5);
+  background: linear-gradient(#e6edf1, #f8fbfd);
+  border: 1.5px solid rgba(10, 100, 170, .45); border-radius: 999px;
+  box-shadow: inset 0 2px 5px rgba(0, 60, 110, .25);
+}
+.cb-send {
+  display: grid; place-items: center; padding: .5rem 1.1rem; opacity: .55; cursor: not-allowed;
+  font-family: var(--px); font-size: .6rem; color: #fff; text-shadow: 1px 1px 0 rgba(90, 35, 0, .7);
+  background: var(--gloss), linear-gradient(#ffc27a, #ff7a00);
+  border: 2px solid #fff; border-radius: 999px; box-shadow: 0 0 0 2px #d9560a;
+}
+
+/* ---- status bar ---- */
+.cb-statusbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .2rem .8rem;
+  font-family: var(--body); font-size: 1rem; color: #fff; text-shadow: 0 1px 0 rgba(0, 40, 90, .6);
+  background: var(--gloss), linear-gradient(180deg, #3da6e8, #0a6fc4);
+}
+.cb-statusbar .cb-dot { display: inline-block; vertical-align: middle; margin-right: .35rem; }
+.cb-signal { display: inline-flex; align-items: flex-end; gap: 2px; height: .8rem; vertical-align: middle; margin-left: .4rem; }
+.cb-signal i { width: 3px; border-radius: 1px; background: #fff; box-shadow: 0 0 3px rgba(255,255,255,.8); }
+.cb-signal i:nth-child(1) { height: 25%; } .cb-signal i:nth-child(2) { height: 50%; }
+.cb-signal i:nth-child(3) { height: 75%; } .cb-signal i:nth-child(4) { height: 100%; }
+
+@media (max-width: 600px) {
+  .cb-users { display: none; }
+  .chat-msg { max-width: 96%; }
+  .chat-pfp { width: 2.3rem; height: 2.3rem; }
+  .cb-titlebar { font-size: .52rem; }
+}
