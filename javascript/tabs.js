@@ -226,7 +226,14 @@ pictures: () => `
     <div class="aero-wizard-orb">
     <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
     </div>
+    <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
   
+    <div>
+      <input type="text" id="messageInput" placeholder="Type something..." />
+      <button id="sendBtn">Send</button>
+    </div>
+
+
   `,
 
   suggestions: () => `
@@ -234,7 +241,91 @@ pictures: () => `
     <p class="humanist">Got an idea for a game, video or anything else? Tell me.</p>
     <div class="guestbook-frame">
       <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
-    </div>`,
+    </div>
+    
+    <!-- A chatboard. Every line below is hand-written: copy any block, paste it, and edit the text.
+     Put the whole thing inside a tab's template string in tabs.js (or any HTML).
+     Colours: add pfp-blue / pfp-pink / pfp-purple / pfp-green / pfp-orange / pfp-red / pfp-teal / pfp-yellow
+     to a .chat-msg or .cb-user. Messages from "you" use .chat-msg.is-me (shown on the right, in orange). -->
+
+    <div class="chatboard">
+      <div class="cb-titlebar">
+        <span class="cb-orb"></span>
+        <span class="cb-title">Fish Lounge - #general</span>
+        <span class="cb-controls"><span class="cb-btn min"></span><span class="cb-btn max"></span><span class="cb-btn close"></span></span>
+      </div>
+
+      <div class="cb-topic"><b>Topic:</b> fish, bubbles, and the greatest website ever</div>
+
+      <div class="cb-body">
+
+        <aside class="cb-users">
+          <h4 class="cb-users-title">ONLINE - 4</h4>
+          <div class="cb-user pfp-pink">   <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Maddy</span><span class="cb-dot online"></span></div>
+          <div class="cb-user pfp-green">  <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Bubbles</span><span class="cb-dot online"></span></div>
+          <div class="cb-user pfp-purple"> <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Aero_Kid</span><span class="cb-dot away"></span></div>
+          <div class="cb-user pfp-orange"> <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Hannah</span><span class="cb-dot online"></span></div>
+        </aside>
+
+        <div class="cb-feed">
+
+          <div class="cb-date">SAT, DEC 12</div>
+          <div class="cb-system">Maddy joined the room</div>
+
+          <div class="chat-msg pfp-pink">
+            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
+            <div class="chat-main">
+              <div class="chat-meta"><b class="chat-name">Maddy</b><time class="chat-time">3:52 AM</time></div>
+              <p class="chat-bubble">ok wait, is this site actually finished??</p>
+              <p class="chat-bubble">the bubbles are SO good</p>
+            </div>
+          </div>
+
+          <div class="chat-msg is-me pfp-orange">
+            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
+            <div class="chat-main">
+              <div class="chat-meta"><time class="chat-time">3:53 AM</time><b class="chat-name">Hannah</b></div>
+              <p class="chat-bubble">never finished. only under construction forever</p>
+            </div>
+          </div>
+
+          <div class="cb-system">Bubbles joined the room</div>
+
+          <div class="chat-msg pfp-green">
+            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
+            <div class="chat-main">
+              <div class="chat-meta"><b class="chat-name">Bubbles</b><time class="chat-time">3:55 AM</time></div>
+              <p class="chat-bubble">did someone say bubbles</p>
+            </div>
+          </div>
+
+          <div class="chat-msg pfp-purple">
+            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
+            <div class="chat-main">
+              <div class="chat-meta"><b class="chat-name">Aero_Kid</b><time class="chat-time">3:56 AM</time></div>
+              <p class="chat-bubble">testing testing testing</p>
+            </div>
+          </div>
+
+          <div class="cb-typing pfp-pink">Maddy is typing <i></i><i></i><i></i></div>
+
+        </div>
+      </div>
+
+      <div class="cb-inputbar">
+        <div class="cb-input">This board is read-only</div>
+        <div class="cb-send">SEND</div>
+      </div>
+
+      <div class="cb-statusbar">
+        <span><span class="cb-dot online"></span>Connected<span class="cb-signal"><i></i><i></i><i></i><i></i></span></span>
+        <span>4 online</span>
+      </div>
+
+    </div>
+        
+    
+    `,
     
 
       //class="humanist";style="text-align: center;"
@@ -264,7 +355,7 @@ pictures: () => `
       <p class="humanist">In the winter of 2005, in a remote corner of Buncombe County, North Carolina, I was to be born in a one-room cabin that my parents hewed by hand. As my mother went into labor, a brutal blizzard descended on our modest hand-hewn homestead. The snow piled up quickly, ferociously. By Noon, all of the short folk amongst us were lost.</p> 
       <p class="humanist">But that didn't stop me.</p> 
       <p class="humanist">When the moment was right, I took a deep breath, brushed myself off, and <i>leapt</i> from the womb.</p> 
-      <img class="about-img left md" style="width: 250px" src="https://lh3.googleusercontent.com/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-" alt="Fish">
+      <img class="about-img left md" style="width: 250px" src="https://lh3.gleusercontent.com/d/1qMX4ZtUO1AuxivHMjAg_eudy_HMLoqt-" alt="Fish">
       <p class="humanist">Unfortunately, at that very moment, my father was testing whether our door still worked, which, of course means opening it, leaving it open, and then walking away. He couldn't have known that I'd arrive into this world with such a powerful velocity that I would shoot across the room, out the door, and into several feet of snow.</p>
       <p class="humanist">Naturally, as I slid, I frantically scanned my surroundings for something that might get me out of this mess. Success! Deftly, I nabbed two small, flat sticks, climbed aboard and rode them all the way down the mountain.</p> 
       <p class="humanist">And that is the story of how I learned to ski.</p> 
