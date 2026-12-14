@@ -47,9 +47,12 @@ async function initCloudflareBlog() {
       renderMessages(await res.json());
       input.value = "";
     } catch (err) {
-      console.error("Could not save Cloudflare message:", err);
-      alert("Network error while sending message.");
-    } finally {
+        console.error("Could not save Cloudflare message:", err);
+        alert(`Save failed: ${err.message}`);
+        }
+  
+    finally {
+
       sendBtn.disabled = false;
       sendBtn.textContent = "Send";
     }
