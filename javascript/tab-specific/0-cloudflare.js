@@ -38,7 +38,8 @@ async function initCloudflareBlog() {
     try {
       const res = await fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json",
+                 "x-saver-key": "f3bb7825a2f4b327890965fcfc69b8e4dd7a864debacc37d" },
         body: JSON.stringify({ text })
       });
 
