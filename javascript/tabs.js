@@ -231,6 +231,7 @@ pictures: () => `
     <div>
       <input type="text" id="messageInput" placeholder="Type something..." />
       <button id="sendBtn">Send</button>
+      <ul id="historyList"></ul>
     </div>
 
 
