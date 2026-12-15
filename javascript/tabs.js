@@ -234,6 +234,32 @@ pictures: () => `
       <ul id="historyList"></ul>
     </div>
 
+    <div class="chatboard is-live" id="liveChat">
+      <div class="cb-titlebar">
+        <span class="cb-orb"></span>
+        <span class="cb-title">Fish Lounge - #general</span>
+        <span class="cb-controls"><span class="cb-btn min"></span><span class="cb-btn max"></span><span class="cb-btn close"></span></span>
+      </div>
+      <div class="cb-topic"><b>Topic:</b> say hi! (new messages show "is typing..." for 10 seconds first)</div>
+      <div class="cb-body">
+        <aside class="cb-users">
+          <h4 class="cb-users-title" id="cbUsersTitle">IN CHAT - 0</h4>
+          <div id="cbUsers"></div>
+        </aside>
+        <div class="cb-feed" id="cbFeed"><div class="cb-system">Loading messages...</div></div>
+      </div>
+      <form class="cb-inputbar" id="cbForm" autocomplete="off">
+        <input class="cb-input cb-name" id="cbName" maxlength="16" placeholder="Your name" aria-label="Your name">
+        <input class="cb-input cb-text" id="cbText" maxlength="300" placeholder="Type a message..." aria-label="Message">
+        <button class="cb-send" id="cbSend" type="submit">SEND</button>
+      </form>
+      <div class="cb-statusbar">
+        <span><span class="cb-dot online" id="cbDot"></span><span id="cbStatus">Connecting...</span><span class="cb-signal"><i></i><i></i><i></i><i></i></span></span>
+        <span id="cbCount"></span>
+      </div>
+    </div>
+
+  
 
   `,
 

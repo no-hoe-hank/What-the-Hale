@@ -209,3 +209,23 @@
   .chat-pfp { width: 2.3rem; height: 2.3rem; }
   .cb-titlebar { font-size: .52rem; }
 }
+
+
+/* ===== Add to the end of your CSS (after chatboard.css): makes the chatboard's input bar real ===== */
+.chatboard.is-live .cb-inputbar { align-items: stretch; }
+.chatboard.is-live .cb-input {
+  min-width: 0; width: 100%;
+  font: inherit; font-style: normal; color: var(--ink); cursor: text;
+}
+.chatboard.is-live .cb-input::placeholder { color: rgba(6, 48, 79, .5); font-style: italic; }
+.chatboard.is-live .cb-input:focus-visible { outline: 3px dashed var(--ink); outline-offset: 2px; }
+.chatboard.is-live .cb-name { flex: 0 0 9rem; }
+.chatboard.is-live .cb-text { flex: 1; }
+.chatboard.is-live .cb-send { opacity: 1; cursor: pointer; }
+.chatboard.is-live .cb-send:hover:not(:disabled) { filter: brightness(1.08); }
+.chatboard.is-live .cb-send:disabled { opacity: .5; cursor: wait; }
+@media (max-width: 600px) {
+  .chatboard.is-live .cb-inputbar { flex-wrap: wrap; }
+  .chatboard.is-live .cb-name { flex: 1 1 100%; }
+}
+ 
