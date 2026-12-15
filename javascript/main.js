@@ -10,13 +10,18 @@ const TEDDY_ON_DESKTOP = ["videos"];
 function showTab(name) {
   if (!TABS[name]) name = "home";
   content.innerHTML = TABS[name]();
+  window.initCloudflareBlog();
+
   //if (name === "blog") {
-  //window.initCloudflareBlog();
 //}
 
- if (name === "blog") liveChat.start();
-  else liveChat.stop();
+ //if (name === "blog") liveChat.start();
+  //else liveChat.stop();
   
+
+  if (name === "blog") window.liveChat.start();
+  else window.liveChat.stop();
+
   if (name !== "home") {
     // games = clown1, stats = clown2, and so on in tab order
     const n = [...tabButtons].findIndex((b) => b.dataset.tab === name);

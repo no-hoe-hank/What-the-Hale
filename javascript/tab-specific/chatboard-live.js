@@ -16,7 +16,7 @@ function createLiveChat() {
   let known = 0;          // how many messages from the file we have already seen
   let shown = [];         // messages visible on the board
   let pending = [];       // messages waiting out their 10 seconds: { msg, revealAt }
-  let lastReveal = 0, seq = 0, applied = 0;
+  let lastReveal = 0, seq = 0, applied = 0, loaded = false;
 
   // ---- reading and writing the saved text ----
   const cleanName = (n) => String(n || "").replace(new RegExp(SEP, "g"), "").replace(/\s+/g, " ").trim().slice(0, 16);
@@ -134,8 +134,9 @@ function createLiveChat() {
   }
 
   // ---- talking to the worker ----
-  function setStatus(ok) {
-    els.status.textContent = ok ? "Connected" : "Offline, retrying...";
+  function setStatus(ok, message) {
+    if (!els) return;
+    els.status.textContent = message || (ok ? "Connected" : "Offline, retrying...");
     els.dot.className = `cb-dot ${ok ? "online" : "away"}`;
   }
   async function load(first) {
@@ -144,16 +145,19 @@ function createLiveChat() {
     abort = new AbortController();
     try {
       const res = await fetch(WORKER_URL, { signal: abort.signal });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const list = await res.json();
+      if (!Array.isArray(list)) throw new Error("the worker didn't return a list of messages");
       if (!on || mine < applied) return;
       applied = mine;
-      ingest(list, first);
+      ingest(list, first || !loaded);      // the first successful load shows everything at once, with no typing effect
+      loaded = true;
       setStatus(true);
     } catch (err) {
       if (err?.name === "AbortError") return;
-      setStatus(false);
-      if (first) { els.feed.replaceChildren(h("div", "cb-system", "Couldn't load messages. Try again in a moment.")); }
+      console.error("[liveChat] couldn't load messages:", err);
+      setStatus(false, `Couldn't load messages (${err.message})`);
+      if (!loaded && els) els.feed.replaceChildren(h("div", "cb-system", "Couldn't load messages. Try again in a moment."));
     }
   }
   async function send(e) {
@@ -163,6 +167,7 @@ function createLiveChat() {
     if (!text) return;
     try { localStorage.setItem("chat_name", name); } catch {}
     els.send.disabled = true;
+    setStatus(true, "Sending...");
     const mine = ++seq;
     try {
       const res = await fetch(WORKER_URL, {
@@ -170,17 +175,18 @@ function createLiveChat() {
         headers: { "Content-Type": "application/json", "x-saver-key": SAVER_KEY },
         body: JSON.stringify({ text: `${name} ${SEP} ${text}` }),
       });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const list = await res.json();
+      if (!Array.isArray(list)) throw new Error("the worker didn't return a list of messages");
       els.text.value = "";
       if (on && mine >= applied) { applied = mine; ingest(list, false); }
-      setStatus(true);
+      setStatus(true, "Sent! It will appear after the typing delay.");
+      setTimeout(() => { if (on) setStatus(true); }, 4000);
     } catch (err) {
-      setStatus(false);
-      els.status.textContent = "Couldn't send. Try again.";
+      console.error("[liveChat] couldn't send:", err);
+      setStatus(false, `Couldn't send (${err.message}). Try again.`);
     } finally {
-      els.send.disabled = false;
-      els.text.focus();
+      if (els) { els.send.disabled = false; els.text.focus(); }
     }
   }
 
@@ -195,7 +201,8 @@ function createLiveChat() {
       send: root.querySelector("#cbSend"), status: root.querySelector("#cbStatus"), dot: root.querySelector("#cbDot"),
       count: root.querySelector("#cbCount"),
     };
-    on = true; known = 0; shown = []; pending = []; lastReveal = 0;
+    on = true; known = 0; shown = []; pending = []; lastReveal = 0; loaded = false;
+    console.info("[liveChat] started");
     try { els.name.value = localStorage.getItem("chat_name") || ""; } catch {}
     els.name.addEventListener("input", () => render(false));       // re-sort "mine" vs "theirs" as the name changes
     els.form.addEventListener("submit", send);
@@ -212,4 +219,4 @@ function createLiveChat() {
   return { start, stop };
 }
 
-const liveChat = createLiveChat();
+window.liveChat = createLiveChat();
