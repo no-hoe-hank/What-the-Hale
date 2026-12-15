@@ -158,6 +158,17 @@ const TABS = {
         <span aria-hidden="true">🐟</span> Release the Fish
       </button>
     </section>
+
+    <section class="fun-things" aria-labelledby="fun-things-heading">
+      <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Check out the Chatboard!</h2>
+      <div>
+        <input type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name" />
+        <input type="text" id="messageInput" maxlength="300" placeholder="Type something..." aria-label="Message" />
+        <button id="sendBtn">Send</button>
+        <ul id="historyList"></ul>
+      </div>
+    </section>
+
     <p class="humanist"><i>they're calling it the greatest website ever...</i></p>`,
 
   games: () => `

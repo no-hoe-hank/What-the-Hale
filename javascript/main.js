@@ -10,6 +10,7 @@ const TEDDY_ON_DESKTOP = ["videos"];
 function showTab(name) {
   if (!TABS[name]) name = "home";
   content.innerHTML = TABS[name]();
+  
   if (name === "blog") {
   window.initCloudflareBlog();
 }
@@ -36,6 +37,9 @@ function showTab(name) {
     const isActive = button.dataset.tab === name;
     button.classList.toggle("active", isActive);
     button.setAttribute("aria-current", isActive ? "page" : "false");
+
+    window.initCloudflareBlog();
+    
   });
 
   // Only poll the leaderboard while the stats tab is open
