@@ -1,3 +1,5 @@
+const WORKER_URL = "https://github-saver.wut-th3-hale.workers.dev/";
+
 async function initCloudflareBlog() {
   const input = document.getElementById("messageInput");
   const sendBtn = document.getElementById("sendBtn");
