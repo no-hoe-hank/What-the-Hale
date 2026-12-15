@@ -22,13 +22,7 @@ async function initCloudflareBlog() {
       historyList.appendChild(li);
     }
   }
-  try {
-    const res = await fetch(WORKER_URL);
-    if (!res.ok) throw new Error(`Failed to load history (${res.status})`);
-    renderMessages(await res.json());
-  } catch (err) {
-    console.error("Could not load Cloudflare message history:", err);
-  }
+  let hasPosted = false;
   sendBtn.addEventListener("click", async () => {
     const name = (nameInput?.value ?? "").replace(/\s+/g, " ").replace(/⟫/g, "").trim().slice(0, 32);
     const text = input.value.replace(/\s+/g, " ").trim().slice(0, 300);
@@ -47,8 +41,10 @@ async function initCloudflareBlog() {
       });
 
       if (!res.ok) throw new Error(`Save failed (${res.status})`);
+      hasPosted = true;
       renderMessages(await res.json());
       input.value = "";
+      window.dispatchEvent(new CustomEvent("chatboard:message-sent"));
     } catch (err) {
         console.error("Could not save Cloudflare message:", err);
         alert(`Save failed: ${err.message}`);
@@ -59,5 +55,13 @@ async function initCloudflareBlog() {
       sendBtn.textContent = "Send";
     }
   });
+  try {
+    const res = await fetch(WORKER_URL);
+    if (!res.ok) throw new Error(`Failed to load history (${res.status})`);
+    const messages = await res.json();
+    if (!hasPosted) renderMessages(messages);
+  } catch (err) {
+    console.error("Could not load Cloudflare message history:", err);
+  }
 }
 window.initCloudflareBlog = initCloudflareBlog;

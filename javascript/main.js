@@ -9,11 +9,10 @@ const TEDDY_ON_DESKTOP = ["videos"];
 
 function showTab(name) {
   if (!TABS[name]) name = "home";
+  window.liveChat?.stop();
   content.innerHTML = TABS[name]();
-  
-  if (name === "blog") {
-  window.initCloudflareBlog();
-}
+
+  if (name === "home" || name === "blog") window.initCloudflareBlog();
 
   if (name !== "home") {
     // games = clown1, stats = clown2, and so on in tab order
@@ -38,9 +37,9 @@ function showTab(name) {
     button.classList.toggle("active", isActive);
     button.setAttribute("aria-current", isActive ? "page" : "false");
 
-    window.initCloudflareBlog();
-    
   });
+
+  if (name === "blog") window.liveChat?.start();
 
   // Only poll the leaderboard while the stats tab is open
 

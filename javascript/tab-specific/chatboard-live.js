@@ -1,9 +1,9 @@
-// Live chatboard: shows the messages saved by your Cloudflare worker (messages.json) and posts new ones.
+// Live chatboard: presents the Cloudflare message stream around the site's existing name/message controls.
 //   - anyone can type a name + message; the name is saved inside the message text as  "Name ⟫ message"
 //     (your worker only stores text + time, so no worker changes are needed)
 //   - messages from the name you are using sit on the right, in orange; everyone else's sit on the left
 //   - every new message shows "<name> is typing..." for 10 seconds before the message itself appears
-// Load this AFTER 0-cloudflare.js (it uses WORKER_URL and SAVER_KEY) and BEFORE main.js.
+// Load this AFTER 0-cloudflare.js and BEFORE main.js.
 
 function createLiveChat() {
   const REVEAL_DELAY = 10000;       // ms of "is typing..." before a new message appears
@@ -13,13 +13,14 @@ function createLiveChat() {
   const COLORS = ["pfp-blue", "pfp-pink", "pfp-purple", "pfp-green", "pfp-orange", "pfp-red", "pfp-teal", "pfp-yellow"];
 
   let on = false, els = null, pollId = 0, tickId = 0, abort = null;
+  let nameInputHandler = null, messageSentHandler = null;
   let known = 0;          // how many messages from the file we have already seen
   let shown = [];         // messages visible on the board
   let pending = [];       // messages waiting out their 10 seconds: { msg, revealAt }
   let lastReveal = 0, seq = 0, applied = 0, loaded = false;
 
   // ---- reading and writing the saved text ----
-  const cleanName = (n) => String(n || "").replace(new RegExp(SEP, "g"), "").replace(/\s+/g, " ").trim().slice(0, 16);
+  const cleanName = (n) => String(n || "").replace(new RegExp(SEP, "g"), "").replace(/\s+/g, " ").trim().slice(0, 32);
   function parse(item) {
     const raw = String(item.text ?? "");
     const i = raw.indexOf(SEP);
@@ -160,36 +161,6 @@ function createLiveChat() {
       if (!loaded && els) els.feed.replaceChildren(h("div", "cb-system", "Couldn't load messages. Try again in a moment."));
     }
   }
-  async function send(e) {
-    e.preventDefault();
-    const name = cleanName(els.name.value) || "Guest";
-    const text = els.text.value.replace(/\s+/g, " ").trim().slice(0, 300);
-    if (!text) return;
-    try { localStorage.setItem("chat_name", name); } catch {}
-    els.send.disabled = true;
-    setStatus(true, "Sending...");
-    const mine = ++seq;
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-saver-key": SAVER_KEY },
-        body: JSON.stringify({ text: `${name} ${SEP} ${text}` }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const list = await res.json();
-      if (!Array.isArray(list)) throw new Error("the worker didn't return a list of messages");
-      els.text.value = "";
-      if (on && mine >= applied) { applied = mine; ingest(list, false); }
-      setStatus(true, "Sent! It will appear after the typing delay.");
-      setTimeout(() => { if (on) setStatus(true); }, 4000);
-    } catch (err) {
-      console.error("[liveChat] couldn't send:", err);
-      setStatus(false, `Couldn't send (${err.message}). Try again.`);
-    } finally {
-      if (els) { els.send.disabled = false; els.text.focus(); }
-    }
-  }
-
   // ---- start / stop (called from showTab) ----
   function start() {
     stop();
@@ -197,15 +168,17 @@ function createLiveChat() {
     if (!root) return;
     els = {
       feed: root.querySelector("#cbFeed"), users: root.querySelector("#cbUsers"), usersTitle: root.querySelector("#cbUsersTitle"),
-      form: root.querySelector("#cbForm"), name: root.querySelector("#cbName"), text: root.querySelector("#cbText"),
-      send: root.querySelector("#cbSend"), status: root.querySelector("#cbStatus"), dot: root.querySelector("#cbDot"),
+      name: root.querySelector("#blogName"), text: root.querySelector("#messageInput"),
+      status: root.querySelector("#cbStatus"), dot: root.querySelector("#cbDot"),
       count: root.querySelector("#cbCount"),
     };
+    if (Object.values(els).some((element) => !element)) { els = null; return; }
     on = true; known = 0; shown = []; pending = []; lastReveal = 0; loaded = false;
     console.info("[liveChat] started");
-    try { els.name.value = localStorage.getItem("chat_name") || ""; } catch {}
-    els.name.addEventListener("input", () => render(false));       // re-sort "mine" vs "theirs" as the name changes
-    els.form.addEventListener("submit", send);
+    nameInputHandler = () => render(false);
+    messageSentHandler = () => { if (on) load(false); };
+    els.name.addEventListener("input", nameInputHandler);       // re-sort "mine" vs "theirs" as the name changes
+    window.addEventListener("chatboard:message-sent", messageSentHandler);
     load(true);
     pollId = setInterval(() => { if (!document.hidden) load(false); }, POLL_MS);
     tickId = setInterval(tick, 250);
@@ -214,6 +187,9 @@ function createLiveChat() {
     on = false;
     clearInterval(pollId); clearInterval(tickId);
     abort?.abort();
+    if (els && nameInputHandler) els.name.removeEventListener("input", nameInputHandler);
+    if (messageSentHandler) window.removeEventListener("chatboard:message-sent", messageSentHandler);
+    nameInputHandler = null; messageSentHandler = null;
     els = null;
   }
   return { start, stop };

@@ -176,7 +176,7 @@
 @keyframes cb-dot { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cb-typing i { animation: none; } }
 
-/* ---- fake input bar (read-only) ---- */
+/* ---- input bar ---- */
 .cb-inputbar { display: flex; gap: .6rem; padding: .6rem .8rem; border-top: 2px solid rgba(255,255,255,.9); background: linear-gradient(180deg, #e9f8ff, #b9e4f7); }
 .cb-input {
   flex: 1; padding: .5rem .95rem; font-style: italic; cursor: not-allowed; color: rgba(6, 48, 79, .5);
@@ -211,7 +211,7 @@
 }
 
 
-/* ===== Add to the end of your CSS (after chatboard.css): makes the chatboard's input bar real ===== */
+/* The live board frames the existing Cloudflare name/message controls. */
 .chatboard.is-live .cb-inputbar { align-items: stretch; }
 .chatboard.is-live .cb-input {
   min-width: 0; width: 100%;
@@ -224,6 +224,22 @@
 .chatboard.is-live .cb-send { opacity: 1; cursor: pointer; }
 .chatboard.is-live .cb-send:hover:not(:disabled) { filter: brightness(1.08); }
 .chatboard.is-live .cb-send:disabled { opacity: .5; cursor: wait; }
+.chatboard.is-live .cb-history {
+  padding: .35rem .8rem;
+  color: var(--sky-deep);
+  background: linear-gradient(180deg, #e9f8ff, #d6f1fc);
+  border-top: 1px solid rgba(10, 127, 214, .25);
+  font-size: .82rem;
+}
+.chatboard.is-live .cb-history summary { cursor: pointer; }
+.chatboard.is-live .cb-history ul {
+  max-height: 10rem;
+  overflow: auto;
+  margin: .45rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+.chatboard.is-live .cb-history li { margin: .25rem 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .chatboard.is-live .cb-inputbar { flex-wrap: wrap; }
   .chatboard.is-live .cb-name { flex: 1 1 100%; }

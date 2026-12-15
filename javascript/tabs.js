@@ -238,14 +238,6 @@ blog: () => `<h2>Blog</h2>
     <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
     </div>
     <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
-  
-    <div>
-      <input type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name" />
-      <input type="text" id="messageInput" maxlength="300" placeholder="Type something..." aria-label="Message" />
-      <button id="sendBtn">Send</button>
-      <ul id="historyList"></ul>
-    </div>
-
 
     <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
@@ -261,11 +253,15 @@ blog: () => `<h2>Blog</h2>
         </aside>
         <div class="cb-feed" id="cbFeed"><div class="cb-system">Loading messages...</div></div>
       </div>
-      <form class="cb-inputbar" id="cbForm" autocomplete="off">
-        <input class="cb-input cb-name" id="cbName" maxlength="16" placeholder="Your name" aria-label="Your name">
-        <input class="cb-input cb-text" id="cbText" maxlength="300" placeholder="Type a message..." aria-label="Message">
-        <button class="cb-send" id="cbSend" type="submit">SEND</button>
-      </form>
+      <div class="cb-inputbar" aria-label="Post a chat message">
+        <input class="cb-input cb-name" type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name">
+        <input class="cb-input cb-text" type="text" id="messageInput" maxlength="300" placeholder="Type a message..." aria-label="Message">
+        <button class="cb-send" id="sendBtn" type="button">Send</button>
+      </div>
+      <details class="cb-history">
+        <summary>Show saved message history</summary>
+        <ul id="historyList" aria-live="polite"></ul>
+      </details>
       <div class="cb-statusbar">
         <span><span class="cb-dot online" id="cbDot"></span><span id="cbStatus">Connecting...</span><span class="cb-signal"><i></i><i></i><i></i><i></i></span></span>
         <span id="cbCount"></span>
