@@ -1,4 +1,6 @@
 const WORKER_URL = "https://github-saver.wut-th3-hale.workers.dev/";
+const SAVER_KEY = "f3bb7825a2f4b327890965fcfc69b8e4dd7a864debacc37d";
+
 
 async function initCloudflareBlog() {
   const input = document.getElementById("messageInput");
@@ -39,7 +41,7 @@ async function initCloudflareBlog() {
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json",
-                 "x-saver-key": "f3bb7825a2f4b327890965fcfc69b8e4dd7a864debacc37d" },
+                 "x-saver-key": SAVER_KEY},
         body: JSON.stringify({ text })
       });
 
