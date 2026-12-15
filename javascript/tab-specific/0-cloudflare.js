@@ -1,6 +1,7 @@
 const WORKER_URL = "https://github-saver.wut-th3-hale.workers.dev/";
 
 async function initCloudflareBlog() {
+  const nameInput = document.getElementById("blogName");
   const input = document.getElementById("messageInput");
   const sendBtn = document.getElementById("sendBtn");
   const historyList = document.getElementById("historyList");
@@ -12,7 +13,12 @@ async function initCloudflareBlog() {
     historyList.replaceChildren();
     for (const item of messages) {
       const li = document.createElement("li");
-      li.textContent = `${item.text}${item.time ? ` (${item.time})` : ""}`;
+      const raw = String(item.text ?? "");
+      const separator = raw.indexOf(" ⟫ ");
+      const displayText = separator >= 0
+        ? `${raw.slice(0, separator)}: ${raw.slice(separator + 3)}`
+        : raw;
+      li.textContent = `${displayText}${item.time ? ` (${item.time})` : ""}`;
       historyList.appendChild(li);
     }
   }
@@ -24,8 +30,12 @@ async function initCloudflareBlog() {
     console.error("Could not load Cloudflare message history:", err);
   }
   sendBtn.addEventListener("click", async () => {
-    const text = input.value;
-    if (!text.trim()) return;
+    const name = (nameInput?.value ?? "").replace(/\s+/g, " ").replace(/⟫/g, "").trim().slice(0, 32);
+    const text = input.value.replace(/\s+/g, " ").trim().slice(0, 300);
+    if (!name || !text) {
+      alert("Please enter both your name and a message.");
+      return;
+    }
     sendBtn.disabled = true;
     sendBtn.textContent = "Sending...";
     try {
@@ -33,7 +43,7 @@ async function initCloudflareBlog() {
         method: "POST",
         headers: { "Content-Type": "application/json",
                  "x-saver-key": "f3bb7825a2f4b327890965fcfc69b8e4dd7a864debacc37d" },
-        body: JSON.stringify({ text })
+        body: JSON.stringify({ text: `${name} ⟫ ${text}` })
       });
 
       if (!res.ok) throw new Error(`Save failed (${res.status})`);

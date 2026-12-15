@@ -219,7 +219,7 @@ pictures: () => `
       </div>
     </div>`,
 
-  blog: () => `<h2>Blog</h2>
+blog: () => `<h2>Blog</h2>
     <div class="glossy-3d-box">
     <img src="${MBLAST_IMG}" alt="Maddy Blast logo">
     </div>
@@ -229,10 +229,12 @@ pictures: () => `
     <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
   
     <div>
-      <input type="text" id="messageInput" placeholder="Type something..." />
+      <input type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name" />
+      <input type="text" id="messageInput" maxlength="300" placeholder="Type something..." aria-label="Message" />
       <button id="sendBtn">Send</button>
       <ul id="historyList"></ul>
     </div>
+
 
     <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
