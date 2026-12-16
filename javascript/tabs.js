@@ -43,8 +43,8 @@ const TEDDY_COPY = {
       { icon: "down.png", text: "bloggy bloggy blog" }
     ]
   },
-  suggestions: {
-    paragraph: "suggestions",
+  chatroom: {
+    paragraph: "chatroom",
     bullets: [
     ]
   },
@@ -161,6 +161,8 @@ const TABS = {
 
     <section class="fun-things" aria-labelledby="fun-things-heading">
       <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Check out the Chatboard!</h2>
+            
+      
       <div>
         <input type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name" />
         <input type="text" id="messageInput" maxlength="300" placeholder="Type something..." aria-label="Message" />
@@ -272,8 +274,8 @@ blog: () => `<h2>Blog</h2>
 
   `,
 
-  suggestions: () => `
-    <h2>Suggestions</h2>
+  chatroom: () => `
+    <h2>chatroom</h2>
     <p class="humanist">Got an idea for a game, video or anything else? Tell me.</p>
     <div class="guestbook-frame">
       <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
