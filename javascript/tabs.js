@@ -160,18 +160,24 @@ const TABS = {
     </section>
 
     <section class="fun-things" aria-labelledby="fun-things-heading">
-      <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Check out the Chatboard!</h2>
-            
-      
-      <div>
+      <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Sign the guestbook!</h2>
+      <p class="humanist" style="/*! text-align: center; */margin-left: 8em;line-height: 0.5;">💠 sign the guestbook, get a fish named after you!! </p>
+      <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="86" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
+
+
+    </section>
+
+    <p class="humanist"><i>they're calling it the greatest website ever...</i></p>
+    
+    `,
+
+
+      /**<div>
         <input type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name" />
         <input type="text" id="messageInput" maxlength="300" placeholder="Type something..." aria-label="Message" />
         <button id="sendBtn">Send</button>
         <ul id="historyList"></ul>
-      </div>
-    </section>
-
-    <p class="humanist"><i>they're calling it the greatest website ever...</i></p>`,
+      </div>*/
 
   games: () => `
     <h2 style="text-align: center; font-size: 2rem;">Games</h2>
@@ -263,6 +269,9 @@ pictures: () => `
         <span id="cbCount"></span>
       </div>
     </div>
+
+  <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
+
  * 
  */
   
@@ -277,8 +286,11 @@ blog: () => `<h2>Blog</h2>
   `,
 
   chatroom: () => `
-    <h2>chatroom</h2>
-    <p class="humanist">Got an idea for a game, video or anything else? Tell me.</p>
+    <h2 style="text-align: center; font-size: 2rem;" class="tab-page-title">Chatroom!</h2>
+    <p class="humanist" style="/*! text-align: center; */margin-left: 8em;line-height: 0.5;">💠 first time visitor? frequent flyer? Leave me a message!! </p>
+    <p class="humanist" style="/*! text-align: center; */margin-left: 8em;line-height: 0.5;">💠 got an idea for a game, a website feature, or anything else? Leave me a message!!</p>
+    <p class="humanist" style="/*! text-align: center; */margin-left: 8em;line-height: 0.5;">💠see someone in the chat that you hate? leave <i>them</i> a message!</p>
+    <p class="humanist" style="/*! text-align: center; */margin-left: 8em;line-height: 0.5;"> I'ts kinda like texting but no phone bill! 100% freeeeeeeeee</p>
 
     <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
@@ -310,12 +322,10 @@ blog: () => `<h2>Blog</h2>
     </div>
 
     <section class="fun-things" aria-labelledby="fun-things-heading">
-      <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Check out the Chatboard!</h2>
-      <div>
+      <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;text-align: center;">sign the guestbook!</h2><div>
         <div class="guestbook-frame">
-            <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
+            <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
         </div>
-        <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
       </div>
     </section>
     
