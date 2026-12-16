@@ -10,6 +10,7 @@ function createLiveChat() {
   const POLL_MS = 15000;            // how often to check for messages from other people
   const MERGE_MS = 3 * 60 * 1000;   // same person within 3 minutes = one group of bubbles
   const SEP = "⟫";                  // separates the name from the message inside the saved text
+  const DISPLAY_TIME_ZONE = "America/New_York";
   const COLORS = ["pfp-blue", "pfp-pink", "pfp-purple", "pfp-green", "pfp-orange", "pfp-red", "pfp-teal", "pfp-yellow"];
 
   let on = false, els = null, pollId = 0, tickId = 0, abort = null;
@@ -35,7 +36,12 @@ function createLiveChat() {
     return COLORS[h % COLORS.length];
   };
   const myName = () => cleanName(els.name.value).toLowerCase();
-  const fmtTime = (m) => (m.date ? m.date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : m.rawTime);
+  const easternDayKey = (date) => new Intl.DateTimeFormat("en-US", {
+    timeZone: DISPLAY_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(date);
+  const fmtTime = (m) => (m.date ? m.date.toLocaleTimeString("en-US", {
+    timeZone: DISPLAY_TIME_ZONE, hour: "numeric", minute: "2-digit", timeZoneName: "short",
+  }) : m.rawTime);
 
   // ---- building the board ----
   function h(tag, cls, text) {
@@ -76,8 +82,10 @@ function createLiveChat() {
 
     for (const m of shown.slice(-150)) {
       const mine = m.name.toLowerCase() === me;
-      if (m.date && (!prev || !prev.date || prev.date.toDateString() !== m.date.toDateString())) {
-        nodes.push(h("div", "cb-date", m.date.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }).toUpperCase()));
+      if (m.date && (!prev || !prev.date || easternDayKey(prev.date) !== easternDayKey(m.date))) {
+        nodes.push(h("div", "cb-date", m.date.toLocaleDateString("en-US", {
+          timeZone: DISPLAY_TIME_ZONE, weekday: "short", month: "short", day: "numeric",
+        }).toUpperCase()));
         prev = null;
       }
       const sameGroup = prev && prev.name === m.name && prev.date && m.date && m.date - prev.date < MERGE_MS;
