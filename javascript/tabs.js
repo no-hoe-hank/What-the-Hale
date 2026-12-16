@@ -232,14 +232,9 @@ pictures: () => `
       </div>
     </div>`,
 
-blog: () => `<h2>Blog</h2>
-    <div class="glossy-3d-box">
-    <img src="${MBLAST_IMG}" alt="Maddy Blast logo">
-    </div>
-    <div class="aero-wizard-orb">
-    <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
-    </div>
 
+/**
+ * 
     <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
         <span class="cb-orb"></span>
@@ -268,8 +263,17 @@ blog: () => `<h2>Blog</h2>
         <span id="cbCount"></span>
       </div>
     </div>
-
+ * 
+ */
   
+blog: () => `<h2>Blog</h2>
+    <div class="glossy-3d-box">
+    <img src="${MBLAST_IMG}" alt="Maddy Blast logo">
+    </div>
+    <div class="aero-wizard-orb">
+    <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
+    </div>
+
   `,
 
   chatroom: () => `

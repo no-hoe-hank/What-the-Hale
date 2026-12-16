@@ -57,6 +57,10 @@ function showTab(name) {
   }
   //moneyButtons.stopPayChaser();
   moneyButtons.setRoamerActive(name !== "pay");
+
+  if (name === "chatroom") window.liveChat?.start();
+
+
   if (name === "pay") {
     moneyButtons.startPayChaser(document.getElementById("pay-btn"));
   }
