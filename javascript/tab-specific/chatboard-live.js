@@ -22,13 +22,28 @@ function createLiveChat() {
 
   // ---- reading and writing the saved text ----
   const cleanName = (n) => String(n || "").replace(new RegExp(SEP, "g"), "").replace(/\s+/g, " ").trim().slice(0, 32);
+  function parseDate(value) {
+    const raw = String(value || "").trim();
+    // The worker stores a UTC clock value without a zone suffix (for example,
+    // "12/16/2026, 3:08:38 AM"). Parse that shape as UTC, not browser-local time.
+    const utcParts = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+    if (utcParts) {
+      const [, month, day, year, hourPart, minute, second = "0", meridiem] = utcParts;
+      let hour = Number(hourPart);
+      if (meridiem) hour = (hour % 12) + (meridiem.toUpperCase() === "PM" ? 12 : 0);
+      const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), hour, Number(minute), Number(second)));
+      if (date.getUTCFullYear() === Number(year) && date.getUTCMonth() === Number(month) - 1 && date.getUTCDate() === Number(day)) return date;
+      return null;
+    }
+    const date = raw ? new Date(raw) : null;
+    return date && !isNaN(date) ? date : null;
+  }
   function parse(item) {
     const raw = String(item.text ?? "");
     const i = raw.indexOf(SEP);
     const name = i > 0 ? cleanName(raw.slice(0, i)) || "Guest" : "Anonymous";      // older messages have no name
     const text = (i > 0 ? raw.slice(i + 1) : raw).trim();
-    const d = item.time ? new Date(item.time) : null;
-    return { name, text, rawTime: item.time || "", date: d && !isNaN(d) ? d : null };
+    return { name, text, rawTime: item.time || "", date: parseDate(item.time) };
   }
   const colorFor = (name) => {
     let h = 0;
