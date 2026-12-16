@@ -239,7 +239,6 @@ blog: () => `<h2>Blog</h2>
     <div class="aero-wizard-orb">
     <img src="${WIZARD_IMG}" alt="Frutiger Aero Wizard">
     </div>
-    <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
 
     <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
@@ -271,16 +270,12 @@ blog: () => `<h2>Blog</h2>
     </div>
 
   
-
   `,
 
   chatroom: () => `
     <h2>chatroom</h2>
     <p class="humanist">Got an idea for a game, video or anything else? Tell me.</p>
-    <div class="guestbook-frame">
-      <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
-    </div>
-    
+
     <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
         <span class="cb-orb"></span>
@@ -308,7 +303,17 @@ blog: () => `<h2>Blog</h2>
         <span><span class="cb-dot online" id="cbDot"></span><span id="cbStatus">Connecting...</span><span class="cb-signal"><i></i><i></i><i></i><i></i></span></span>
         <span id="cbCount"></span>
       </div>
-    </div>        
+    </div>
+
+    <section class="fun-things" aria-labelledby="fun-things-heading">
+      <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Check out the Chatboard!</h2>
+      <div>
+        <div class="guestbook-frame">
+            <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
+        </div>
+        <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
+      </div>
+    </section>
     
     `,
     
