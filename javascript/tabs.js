@@ -281,87 +281,34 @@ blog: () => `<h2>Blog</h2>
       <iframe src="https://pringle.atabook.org" title="Guestbook" loading="lazy"></iframe>
     </div>
     
-    <!-- A chatboard. Every line below is hand-written: copy any block, paste it, and edit the text.
-     Put the whole thing inside a tab's template string in tabs.js (or any HTML).
-     Colours: add pfp-blue / pfp-pink / pfp-purple / pfp-green / pfp-orange / pfp-red / pfp-teal / pfp-yellow
-     to a .chat-msg or .cb-user. Messages from "you" use .chat-msg.is-me (shown on the right, in orange). -->
-
-    <div class="chatboard">
+    <div class="chatboard is-live" id="liveChat">
       <div class="cb-titlebar">
         <span class="cb-orb"></span>
         <span class="cb-title">Fish Lounge - #general</span>
         <span class="cb-controls"><span class="cb-btn min"></span><span class="cb-btn max"></span><span class="cb-btn close"></span></span>
       </div>
-
-      <div class="cb-topic"><b>Topic:</b> fish, bubbles, and the greatest website ever</div>
-
+      <div class="cb-topic"><b>Topic:</b> say hi! (new messages show "is typing..." for 10 seconds first)</div>
       <div class="cb-body">
-
         <aside class="cb-users">
-          <h4 class="cb-users-title">ONLINE - 4</h4>
-          <div class="cb-user pfp-pink">   <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Maddy</span><span class="cb-dot online"></span></div>
-          <div class="cb-user pfp-green">  <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Bubbles</span><span class="cb-dot online"></span></div>
-          <div class="cb-user pfp-purple"> <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Aero_Kid</span><span class="cb-dot away"></span></div>
-          <div class="cb-user pfp-orange"> <span class="chat-pfp"><img src="images/icon1.png" alt=""></span><span class="cb-user-name">Hannah</span><span class="cb-dot online"></span></div>
+          <h4 class="cb-users-title" id="cbUsersTitle">IN CHAT - 0</h4>
+          <div id="cbUsers"></div>
         </aside>
-
-        <div class="cb-feed">
-
-          <div class="cb-date">SAT, DEC 12</div>
-          <div class="cb-system">Maddy joined the room</div>
-
-          <div class="chat-msg pfp-pink">
-            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
-            <div class="chat-main">
-              <div class="chat-meta"><b class="chat-name">Maddy</b><time class="chat-time">3:52 AM</time></div>
-              <p class="chat-bubble">ok wait, is this site actually finished??</p>
-              <p class="chat-bubble">the bubbles are SO good</p>
-            </div>
-          </div>
-
-          <div class="chat-msg is-me pfp-orange">
-            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
-            <div class="chat-main">
-              <div class="chat-meta"><time class="chat-time">3:53 AM</time><b class="chat-name">Hannah</b></div>
-              <p class="chat-bubble">never finished. only under construction forever</p>
-            </div>
-          </div>
-
-          <div class="cb-system">Bubbles joined the room</div>
-
-          <div class="chat-msg pfp-green">
-            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
-            <div class="chat-main">
-              <div class="chat-meta"><b class="chat-name">Bubbles</b><time class="chat-time">3:55 AM</time></div>
-              <p class="chat-bubble">did someone say bubbles</p>
-            </div>
-          </div>
-
-          <div class="chat-msg pfp-purple">
-            <span class="chat-pfp"><img src="images/icon1.png" alt=""></span>
-            <div class="chat-main">
-              <div class="chat-meta"><b class="chat-name">Aero_Kid</b><time class="chat-time">3:56 AM</time></div>
-              <p class="chat-bubble">testing testing testing</p>
-            </div>
-          </div>
-
-          <div class="cb-typing pfp-pink">Maddy is typing <i></i><i></i><i></i></div>
-
-        </div>
+        <div class="cb-feed" id="cbFeed"><div class="cb-system">Loading messages...</div></div>
       </div>
-
-      <div class="cb-inputbar">
-        <div class="cb-input">This board is read-only</div>
-        <div class="cb-send">SEND</div>
+      <div class="cb-inputbar" aria-label="Post a chat message">
+        <input class="cb-input cb-name" type="text" id="blogName" maxlength="32" placeholder="Your name" aria-label="Your name">
+        <input class="cb-input cb-text" type="text" id="messageInput" maxlength="300" placeholder="Type a message..." aria-label="Message">
+        <button class="cb-send" id="sendBtn" type="button">Send</button>
       </div>
-
+      <details class="cb-history">
+        <summary>Show saved message history</summary>
+        <ul id="historyList" aria-live="polite"></ul>
+      </details>
       <div class="cb-statusbar">
-        <span><span class="cb-dot online"></span>Connected<span class="cb-signal"><i></i><i></i><i></i><i></i></span></span>
-        <span>4 online</span>
+        <span><span class="cb-dot online" id="cbDot"></span><span id="cbStatus">Connecting...</span><span class="cb-signal"><i></i><i></i><i></i><i></i></span></span>
+        <span id="cbCount"></span>
       </div>
-
-    </div>
-        
+    </div>        
     
     `,
     

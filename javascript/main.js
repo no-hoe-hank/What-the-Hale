@@ -12,7 +12,7 @@ function showTab(name) {
   window.liveChat?.stop();
   content.innerHTML = TABS[name]();
 
-  if (name === "home" || name === "blog") window.initCloudflareBlog();
+  if (name === "home" || name === "blog" || name === "chatroom") window.initCloudflareBlog();
 
   if (name !== "home") {
     // games = clown1, stats = clown2, and so on in tab order
