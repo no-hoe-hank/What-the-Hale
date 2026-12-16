@@ -47,7 +47,7 @@ function createLiveChat() {
   function pfp() {
     const s = h("span", "chat-pfp");
     const img = document.createElement("img");
-    img.src = "images/icon1.png"; img.alt = "";
+    img.src = PFP_IMG; img.alt = "";
     s.append(img);
     return s;
   }
