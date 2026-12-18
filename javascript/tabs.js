@@ -161,7 +161,7 @@ const TABS = {
 
     <section class="fun-things" aria-labelledby="fun-things-heading">
       <h2 id="fun-things-heading" style="font-family: var(--px); font-size: 1.2rem; margin: 1.2rem 0; color: var(--sky-deep); text-shadow: 2px 2px 0 #fff;">Sign the guestbook!</h2>
-      <p class="humanist" style="/*! text-align: center; */margin-left: 8em;line-height: 0.5;">💠 sign the guestbook, get a fish named after you!! </p>
+      <p class="humanist" style="/*! text-align: center; */margin-left: 0.4em;line-height: 0.5;">💠 sign the guestbook, get a fish named after you!! </p>
       <iframe src="https://www3.cbox.ws/box/?boxid=3562907&boxtag=WMfbuy" width="100%" height="86" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
 
 
